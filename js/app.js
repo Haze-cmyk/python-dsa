@@ -32,25 +32,37 @@
   let watch;
   function home() {
     const [a, b] = count(), n = nextUp(), all = a === LESSONS.length, doing = LESSONS.filter((l) => S.doing[l.id]).length;
-    const LAST = LESSONS.length;
-    main.innerHTML = `<section class="wrap intro"><h1>First Stop DSA</h1>
-      <p>Learn data structures and algorithms in Python, starting from your first variable. There are ${LAST} lessons. You can run all the code on the page, and each lesson ends with LeetCode problems to solve.</p>
-      <p><a class="btn gold" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p></section>
-      <section class="wrap finder"><h2>Pick any lesson. Binary search will find it in 6 looks or fewer.</h2>
+    const LAST = LESSONS.length; let view = "list"; try { view = localStorage.getItem(KEY + "-view") || view; } catch {}
+    main.innerHTML = `<section class="wrap intro"><h1>Learn DSA in Python</h1>
+      <p>This course starts with your first Python variable and ends with dynamic programming. Go through the lessons in order. Each one has a short explanation, code you can run, and LeetCode problems to solve.</p>
+      <p class="go"><a class="btn dark" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p>
+      <p class="far">${meter(a, LAST, doing)} ${a} of ${LAST} lessons done, ${b} of ${ALL.length} problems solved</p></section>
+      <div class="wrap views"><h2>Lessons</h2><div class="seg" role="group" aria-label="Show lessons as"><button type="button" data-v="list" aria-pressed="${view === "list"}">List</button><button type="button" data-v="map" aria-pressed="${view === "map"}">Map</button></div></div>
+      ${view === "list" ? `<div class="wrap">${STAGES.map((s, i) => { const L = LESSONS.filter((l) => l.stage === i), k = L.filter((l) => S.done[l.id]).length;
+        return `<details class="part" id="stage-${i + 1}" ${L.includes(n) ? "open" : ""}><summary>${s.name}<span class="small">${meter(k, L.length)} ${k} of ${L.length} done</span></summary><ol>${L.map((l) => `<li><a href="#${l.id}" class="${state(l.id)}"><i class="st"></i><span>${LESSONS.indexOf(l) + 1}</span><b>${esc(l.title)}</b><em>${l.mins} min</em><p>${esc(l.about)}</p></a></li>`).join("")}</ol></details>`; }).join("")}</div>`
+      : `<section class="wrap finder"><h2>Pick a lesson, and binary search will find it in 6 looks or fewer</h2>
       <div class="strip">${LESSONS.map((l, k) => `<button type="button" data-k="${k}" class="${state(l.id)}" aria-label="Lesson ${k + 1}, ${esc(l.title)}">${k + 1}</button>`).join("")}</div>
-      <p class="say" role="status">${a || b ? `You've finished ${a} of ${LAST} lessons and solved ${b} of ${ALL.length} problems.` : "Press a number to try it."}</p></section>
+      <p class="say" role="status">Press a number to try it.</p></section>
       <div class="wrap road">${STAGES.map((s, i) => { const L = LESSONS.filter((l) => l.stage === i);
-        return `<section class="sec" id="stage-${i + 1}"><div class="side"><h2>${s.name}</h2><p>${s.as}</p>${small(probsOf(L))}</div><div><nav class="draw" data-i="${i}" aria-label="${s.name}"></nav><p class="tip"></p></div></section>`; }).join("")}</div>
+        return `<section class="sec" id="stage-${i + 1}"><div class="side"><h2>${s.name}</h2><p>${s.as}</p>${small(probsOf(L))}</div><div><nav class="draw" data-i="${i}" aria-label="${s.name}"></nav><p class="tip"></p></div></section>`; }).join("")}</div>`}
       <div class="wrap"><details class="move"><summary>Move your progress to another device</summary><p>Your progress is saved in this browser. Copy the code below, open this page on the other device, and paste it in.</p>
       <p><button type="button" class="btn" id="copy-save">Copy code</button></p>
       <form id="restore" class="inline"><label for="code-in">Paste code</label><input id="code-in" autocomplete="off"><button class="btn">Restore</button></form><p id="save-note" role="status"></p></details></div>`;
     const say = (t) => { $("#save-note").textContent = t; };
+    $("#copy-save").onclick = () => { const c = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); navigator.clipboard?.writeText(c).then(() => say("Copied."), () => { $("#code-in").value = c; say("Your browser blocked copying. The code is in the box, so copy it from there."); }) ?? (($("#code-in").value = c), say("Copy the code from the box.")); };
+    $("#restore").onsubmit = (e) => { e.preventDefault(); try { load(JSON.parse(decodeURIComponent(escape(atob($("#code-in").value.trim()))))); save(); home(); $(".move").open = true; $("#save-note").textContent = "Progress restored."; } catch { say("That code didn't work. Check that you copied all of it."); } };
+    $(".seg").onclick = (e) => { const v = e.target.dataset.v; if (!v || v === view) return; try { localStorage.setItem(KEY + "-view", v); } catch {} home(); };
+    watch?.disconnect(); if (view === "map") mapView(n, all);
+  }
+
+  function mapView(n, all) {
+    const LAST = LESSONS.length;
     /* the roadmap drawings */
     const tip = (el, l) => { const P = probsOf([l]), k = solvedOf(P); el.innerHTML = `<b>${esc(l.title)}.</b> ${esc(l.about)} <span>${k ? `${k} of ${P.length} problems solved` : `${P.length} problems`}, about ${l.mins} minutes.</span>`; };
     const info = (l) => { const k = LESSONS.indexOf(l) + 1, st = state(l.id); return { n: k, cls: `${st}${l === n && !all ? " next" : ""}`, label: `Lesson ${k}: ${esc(l.title)}${st === "done" ? ", completed" : st ? ", in progress" : ""}` }; };
     const draw = () => $$(".draw").forEach((d) => { const i = +d.dataset.i, L = LESSONS.filter((l) => l.stage === i), t = d.nextElementSibling, rest = L.includes(n) ? n : L[0]; d.innerHTML = CHALK.road(i, L, d.clientWidth, info); tip(t, rest);
       const show = (e) => { const g = e.target.closest?.("a"); if (g) tip(t, LESSONS.find((l) => l.id === g.dataset.id)); }; d.onmouseover = show; d.onfocusin = show; });
-    let w = 0; watch?.disconnect(); watch = new ResizeObserver(() => { const now = $(".draw")?.clientWidth; if (now && now !== w) { w = now; draw(); } }); watch.observe($(".road")); w = $(".draw").clientWidth; draw();
+    let w = 0; watch = new ResizeObserver(() => { const now = $(".draw")?.clientWidth; if (now && now !== w) { w = now; draw(); } }); watch.observe($(".road")); w = $(".draw").clientWidth; draw();
     /* binary search over the lesson numbers */
     let timer; const cells = $$(".strip button"), sayIt = (h) => { $(".say").innerHTML = h; };
     $(".strip").onclick = (e) => { const b0 = e.target.closest("button"); if (!b0) return; clearTimeout(timer); const t = +b0.dataset.k; let lo = 0, hi = LAST - 1, looks = 0;
@@ -59,8 +71,6 @@
         if (m === t) { cells[m].classList.add("hit"); sayIt(`Found ${t + 1} in ${looks} look${looks === 1 ? "" : "s"}. <a href="#${LESSONS[t].id}">Open ${esc(LESSONS[t].title)}</a>`); return; }
         sayIt(`Look ${looks}: the middle is ${m + 1}. ${t + 1} is ${t > m ? "bigger" : "smaller"}, so cross out ${t > m ? `${lo + 1} to ${m + 1}` : `${m + 1} to ${hi + 1}`}.`); if (t > m) lo = m + 1; else hi = m - 1; timer = setTimeout(look, 1300); };
       look(); };
-    $("#copy-save").onclick = () => { const c = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); navigator.clipboard?.writeText(c).then(() => say("Copied."), () => { $("#code-in").value = c; say("Your browser blocked copying. The code is in the box, so copy it from there."); }) ?? (($("#code-in").value = c), say("Copy the code from the box.")); };
-    $("#restore").onsubmit = (e) => { e.preventDefault(); try { load(JSON.parse(decodeURIComponent(escape(atob($("#code-in").value.trim()))))); save(); home(); $(".move").open = true; $("#save-note").textContent = "Progress restored."; } catch { say("That code didn't work. Check that you copied all of it."); } };
   }
 
   const problemRow = (p, where) => `<li class="row" data-n="${p.n}"><input type="checkbox" id="p${p.n}" ${S.solved[p.n] ? "checked" : ""} aria-label="Solved ${esc(p.title)}"><a href="${p.url}" target="_blank" rel="noopener">${p.n}. ${esc(p.title)}</a><em class="${p.level}">${p.level}</em><span>${where ? `<a href="#${p.l.id}">${esc(p.l.title)}</a>` : esc(p.tip)}</span></li>`;
@@ -80,10 +90,10 @@
   }
 
   function cheats() {
-    main.innerHTML = `<section class="wrap page"><h1>Cheat sheet</h1><p class="narrow">The image has the main patterns on one page. <a href="cheatsheet.png" download="dsa-cheatsheet.png">Download it</a> or <a href="cheatsheet.png" target="_blank" rel="noopener">open it full size</a>.</p><a class="sheet" href="cheatsheet.png" target="_blank" rel="noopener"><img src="cheatsheet.png" width="1600" height="2040" alt="One-page DSA cheat sheet: which pattern to use, code templates, time limits and Python costs. The same information is written out below."></a><h2>Which pattern is it?</h2><p class="narrow">Find the clue in the problem, then try the pattern next to it.</p><ul class="clues">${CLUES.map(([c, p, id]) => `<li><span>${c}</span><a href="#${id}">${p}</a></li>`).join("")}</ul>
+    main.innerHTML = `<section class="wrap page"><h1>Cheat sheet</h1><p class="narrow">The image has the main patterns on one page. <a data-sheet download="dsa-cheatsheet.png">Download it</a> or <a data-sheet target="_blank" rel="noopener">open it full size</a>. It matches the theme you picked.</p><a class="sheet" data-sheet target="_blank" rel="noopener"><img data-sheet width="1600" height="2040" alt="One-page DSA cheat sheet: which pattern to use, code templates, time limits and Python costs. The same information is written out below."></a><h2>Which pattern is it?</h2><p class="narrow">Find the clue in the problem, then try the pattern next to it.</p><ul class="clues">${CLUES.map(([c, p, id]) => `<li><span>${c}</span><a href="#${id}">${p}</a></li>`).join("")}</ul>
       <h2>How fast must it be?</h2><p class="narrow">Look at the largest n in the constraints. These limits are rough guides.</p><div class="limits">${LIMITS.map(([n, o, h, w]) => `<div><b>n ${n}</b><span><i style="width:${w}%"></i></span><em>${o}. ${h}</em></div>`).join("")}</div>
       <h2>What Python operations cost</h2><div class="scroll"><table class="costs"><thead><tr><th>Type</th><th>Operation</th><th>Time</th></tr></thead><tbody>${COSTS.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      <h2>Words you'll meet</h2><dl class="words">${WORDS.map(([w, d]) => `<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl></section>`;
+      <h2>Words you'll meet</h2><dl class="words">${WORDS.map(([w, d]) => `<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl></section>`; sheets();
   }
 
   function resources() {
@@ -137,12 +147,13 @@
   }
 
   /* ---------- lesson ---------- */
+  let spy;
   function lessonPage(l) {
     const i = LESSONS.indexOf(l), prev = LESSONS[i - 1], next = LESSONS[i + 1], M = MORE[l.id], P = ALL.filter((p) => p.l === l), [vid, vt, vc] = M.v;
     const toc = [["idea", "Explanation"], ["code", l.code.length > 1 ? "Code examples" : "Code example"], l.spot && ["use", "When to use it"], ["traps", "Common mistakes"], ["quiz", l.quiz.length > 1 ? "Questions" : "Question"], ["try", "Exercise"], ["leet", "LeetCode problems"], ["more", "Resources"]].filter(Boolean);
     const h = (k) => `<h2 id="s-${k}">${esc(toc.find((t) => t[0] === k)[1])}</h2>`;
-    main.innerHTML = `<div class="cols"><aside><nav aria-label="Lessons">${STAGES.map((s, k) => `<details ${k === l.stage ? "open" : ""}><summary>${s.name}</summary><ol>${LESSONS.filter((x) => x.stage === k).map((x) => `<li><a data-id="${x.id}" href="#${x.id}" class="${state(x.id)}" ${x === l ? 'aria-current="page"' : ""}>${esc(x.title)}</a></li>`).join("")}</ol></details>`).join("")}</nav></aside>
-    <article><nav class="crumbs" aria-label="Breadcrumb"><span>${prev ? `<a href="#${prev.id}">‹ Prev</a>` : ""}</span><span><a href="#">Home</a> › <a href="#stage-${l.stage + 1}">${STAGES[l.stage].name}</a> <span class="last">› ${esc(l.title)}</span></span><span>${next ? `<a href="#${next.id}">Next ›</a>` : ""}</span></nav>
+    main.innerHTML = `<div class="cols"><aside><button type="button" class="shut">Close</button><nav aria-label="Lessons">${STAGES.map((s, k) => `<details ${k === l.stage ? "open" : ""}><summary>${s.name}</summary><ol>${LESSONS.filter((x) => x.stage === k).map((x) => `<li><a data-id="${x.id}" href="#${x.id}" class="${state(x.id)}" ${x === l ? 'aria-current="page"' : ""}>${esc(x.title)}</a></li>`).join("")}</ol></details>`).join("")}</nav></aside>
+    <article><button type="button" class="shut">All lessons</button><nav class="crumbs" aria-label="Breadcrumb"><span>${prev ? `<a href="#${prev.id}">‹ Prev</a>` : ""}</span><span><a href="#">Home</a> › <a href="#stage-${l.stage + 1}">${STAGES[l.stage].name}</a> <span class="last">› ${esc(l.title)}</span></span><span>${next ? `<a href="#${next.id}">Next ›</a>` : ""}</span></nav>
       <header class="title"><div><p class="count">Lesson ${i + 1} of ${LESSONS.length}, about ${l.mins} minutes</p><h1>${esc(l.title)}</h1></div><div class="stat"><span id="sm">${small(P)}</span><select id="state" aria-label="Lesson status"><option value="">Not started</option><option value="doing">In progress</option><option value="done">Completed</option></select></div></header>
       <p class="about">${esc(l.about)}</p>
       <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>${toc.map(([k, t]) => `<li><a href="#${l.id}" data-to="${k}">${esc(t)}</a></li>`).join("")}</ul></nav>
@@ -155,12 +166,14 @@
       <section>${h("leet")}<div class="table">${probHead("Note")}<ul id="probs">${P.map((p) => problemRow(p)).join("")}</ul></div></section>
       <section>${h("more")}<div class="table res"><ul>${[["Video", `${vt} (${vc})`, YT + vid], ...M.links].map(([k, t, u]) => `<li class="row"><span>${esc(k)}</span><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div>
       <div class="video"><button type="button" aria-label="Play video: ${esc(vt)}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"><i></i></button></div></section>
-      <footer class="end"><button type="button" class="btn dark" id="done"></button><p>${prev ? `<a href="#${prev.id}">‹ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${esc(next.title)} ›</a>` : `<a href="#">All lessons</a>`}</p></footer></article></div>`;
+      <footer class="end"><button type="button" class="btn dark" id="done"></button><p>${prev ? `<a href="#${prev.id}">‹ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">Next: ${esc(next.title)} ›</a>` : `<a href="#">All lessons</a>`}</p></footer></article></div>`;
     if (l.viz) VIZ.mount($(".viz"), l.viz);
     l.code.forEach((c, k) => editor($(`[data-ed="${k}"]`), { code: c.c, pre: c.pre, title: c.t, key: `${l.id}-${k}` }));
     editor($("#ex"), { code: l.ex.starter, pre: l.ex.pre, setup: l.ex.setup, ex: l.ex, key: `${l.id}-ex` });
     wireProblems($("#probs"), () => { $("#sm").innerHTML = small(P); sel.value = state(l.id); });
     const sel = $("#state"); sel.value = state(l.id); sel.onchange = () => { setState(l.id, sel.value); label(); };
+    $$(".shut").forEach((b) => { b.onclick = () => document.body.classList.toggle("nav-open"); });
+    spy?.disconnect(); spy = new IntersectionObserver((E) => { const on = E.filter((e) => e.isIntersecting)[0]; if (on) $$(".toc a").forEach((a) => a.classList.toggle("at", "s-" + a.dataset.to === on.target.querySelector("h2").id)); }, { rootMargin: "-90px 0px -65% 0px" }); $$("article>section").forEach((x) => spy.observe(x));
     $(".toc").onclick = (e) => { const k = e.target.dataset.to; if (k) { e.preventDefault(); $("#s-" + k).scrollIntoView(); } };
     $(".video button").onclick = () => { $(".video").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1" title="${esc(vt)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
     $$("fieldset").forEach((f) => { const q = l.quiz[f.dataset.q]; f.onclick = (e) => { const b = e.target.closest("[data-o]"); if (!b) return; const ok = +b.dataset.o === q.a; $$("button", f).forEach((x) => { x.className = ""; }); b.className = ok ? "ok" : "bad"; $("p", f).innerHTML = ok ? `<b>Correct.</b> ${inline(q.w)}` : "No, try another one."; }; });
@@ -172,14 +185,32 @@
   const PAGES = { "": home, problems, cheatsheet: cheats, resources, playground };
   function route() {
     const h = decodeURIComponent(location.hash.slice(1)), l = LESSONS.find((x) => x.id === h); editors = [];
-    if (h === "main") return; const jump = /^stage-[1-7]$/.test(h) && h; $(".menu").open = false;
+    if (h === "main") return; const jump = /^stage-[1-7]$/.test(h) && h; $(".menu").open = false; document.body.className = "";
     const name = l ? "" : h in PAGES ? h : "";
-    document.body.classList.toggle("board", !l && !name);
     l ? lessonPage(l) : PAGES[name]();
     document.title = (l ? l.title + " | " : { problems: "Problems | ", cheatsheet: "Cheat sheet | ", resources: "Links | ", playground: "Playground | " }[name] || "") + "First Stop DSA";
-    $$(".site nav a").forEach((a) => a.toggleAttribute("aria-current", !l && a.getAttribute("href") === "#" + name)); scrollTo(0, 0); header(); if (jump) $("#" + jump).scrollIntoView();
+    $$(".site nav a").forEach((a) => a.toggleAttribute("aria-current", !l && a.getAttribute("href") === "#" + name)); scrollTo(0, 0); header(); if (jump) { const j = $("#" + jump); if (j.tagName === "DETAILS") j.open = true; j.scrollIntoView(); }
   }
-  $(".menu div").innerHTML = STAGES.map((s, i) => `<a href="#stage-${i + 1}">${s.name}</a>`).join("");
-  document.addEventListener("click", (e) => { const m = $(".menu"); if (m.open && (!m.contains(e.target) || e.target.closest("a"))) m.open = false; });
+  /* ---------- themes ---------- */
+  const THEMES = [["light", "Light", "#fff"], ["dark", "Dark", "#17191d"], ["nord", "Nord", "#2e3440"], ["board", "Blackboard", "#23463b"]], root = document.documentElement;
+  function sheets() { const u = `cheatsheets/${root.dataset.theme}.png`; $$("a[data-sheet]").forEach((a) => { a.href = u; }); const i = $("img[data-sheet]"); if (i) i.src = u; }
+  const showTheme = () => { $$(".theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === root.dataset.theme)); sheets(); };
+  if (!THEMES.some((t) => t[0] === root.dataset.theme)) root.dataset.theme = "light";
+  $(".theme div").innerHTML = THEMES.map(([k, t, c]) => `<button type="button" data-t="${k}"><i style="background:${c}"></i>${t}</button>`).join("");
+  $(".theme div").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.theme = b.dataset.t; try { localStorage.setItem(KEY + "-theme", b.dataset.t); } catch {} showTheme(); $(".theme").open = false; };
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => { let t; try { t = localStorage.getItem(KEY + "-theme"); } catch {} if (!t) { root.dataset.theme = e.matches ? "dark" : "light"; showTheme(); } });
+  document.addEventListener("click", (e) => { const m = $(".menu"); if (m.open && !m.contains(e.target)) m.open = false; });
+
+  /* ---------- search ---------- */
+  const box = $("dialog"), q = $("dialog input"), res = $("dialog ul"); let at = 0;
+  const POOL = [...LESSONS.map((l, i) => ({ t: l.title, k: `${i + 1} ${l.title} ${l.about}`, s: `Lesson ${i + 1}`, u: "#" + l.id })), ...[["Problems", "problems"], ["Cheat sheet", "cheatsheet"], ["Links", "resources"], ["Playground", "playground"]].map(([t, u]) => ({ t, k: t, s: "Page", u: "#" + u })), ...CLUES.map(([c, p, id]) => ({ t: p, k: `${c} ${p}`, s: c, u: "#" + id })), ...ALL.map((p) => ({ t: `${p.n}. ${p.title}`, k: `${p.n} ${p.title}`, s: `LeetCode, ${p.level}`, u: p.url, out: 1 }))];
+  const hunt = () => { const w = q.value.toLowerCase().split(/\s+/).filter(Boolean), whole = w.join(" "), rank = (x) => (x.t.toLowerCase().startsWith(whole) ? 0 : x.t.toLowerCase().includes(whole) ? 1 : 2);
+    const L = w.length ? POOL.filter((x) => w.every((y) => x.k.toLowerCase().includes(y))).sort((x, y) => rank(x) - rank(y)).slice(0, 20) : POOL.slice(0, LESSONS.length); at = 0;
+    res.innerHTML = L.length ? L.map((x, i) => `<li><a href="${x.u}" class="${i ? "" : "at"}" ${x.out ? 'target="_blank" rel="noopener"' : ""}>${esc(x.t)}<span>${esc(x.s)}</span></a></li>`).join("") : "<p>Nothing found. Try a shorter word.</p>"; };
+  const openSearch = () => { if (box.open) return; q.value = ""; hunt(); box.showModal(); q.focus(); };
+  $(".find").onclick = openSearch; q.oninput = hunt; box.onclick = (e) => { if (e.target === box || e.target.closest("li a")) box.close(); };
+  q.onkeydown = (e) => { const A = $$("a", res); if (e.key === "Enter") { e.preventDefault(); A[at]?.click(); } if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!A.length) return; A[at].classList.remove("at"); at = (at + (e.key === "ArrowDown" ? 1 : A.length - 1)) % A.length; A[at].classList.add("at"); A[at].scrollIntoView({ block: "nearest" }); } };
+  addEventListener("keydown", (e) => { const typing = e.target.closest?.("input,textarea,select,.CodeMirror"); if ((e.key === "/" && !typing) || (e.key === "k" && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openSearch(); } if (e.key === "Escape") document.body.classList.remove("nav-open"); });
+  showTheme();
   addEventListener("hashchange", route); route();
 }
