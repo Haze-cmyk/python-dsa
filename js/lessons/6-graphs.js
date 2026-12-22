@@ -1,4 +1,5 @@
-lesson({ id: "backtracking", stage: 5, title: "Backtracking", mins: 40, viz: "subsets",
+lesson({ id: "backtracking", stage: 5, title: "Backtracking",
+  about: "Building every subset, combination or ordering, and cutting off dead ends.", mins: 40, viz: "subsets",
   body: `Some problems really do need every possibility: all subsets, all orders, every way to fill a board. **Backtracking** explores them one choice at a time and undoes each choice before trying the next.
 
 It's always the same three lines:
@@ -82,7 +83,8 @@ print(combos([2, 3, 5], 8))` },
     return out` },
   lc: [[78, "The first example above."], [77, "Pass a start index to avoid repeats."], [46, "Track which items are used."], [39, "The second example above."], [22, "Prune when closing outnumbers opening."], [17, "One level per digit."], [79, "Mark a cell, explore, unmark it."], [51, "Sets for columns and diagonals."]] });
 
-lesson({ id: "graph-dfs", stage: 5, title: "Graphs: explore and count", mins: 40, viz: "islands",
+lesson({ id: "graph-dfs", stage: 5, title: "Graphs: explore and count",
+  about: "Storing a graph, visiting every node once, and counting islands.", mins: 40, viz: "islands",
   body: `Cities and roads, people and friendships, web pages and links: all are **graphs**. The things are **nodes** and the connections are **edges**. Edges may have a direction, like following someone, or not, like friendship.
 
 Problems usually give you a list of edges. Turn it into an **adjacency list**, a dictionary from each node to its neighbours. That's nearly always your first step.
@@ -173,7 +175,8 @@ print(islands([[1, 1, 0], [0, 0, 0], [1, 0, 1]]))` },
     return max(size(r, c) for r in range(rows) for c in range(cols))` },
   lc: [[1971, "Build the graph and explore from the source."], [733, "Your first grid DFS."], [200, "The second example above."], [695, "The exercise you just did."], [547, "The input is a table, not an edge list."], [133, "Dictionary from old node to new node."], [417, "Start from the oceans and go uphill."]] });
 
-lesson({ id: "graph-bfs", stage: 5, title: "Shortest path with BFS", mins: 35, viz: "bfsgrid",
+lesson({ id: "graph-bfs", stage: 5, title: "Shortest path with BFS",
+  about: "Finding the fewest steps when every step costs the same.", mins: 35, viz: "bfsgrid",
   body: `When every step costs the same, **BFS finds the shortest path**. It visits everything 1 step away, then everything 2 steps away, and so on. So the first time it reaches the goal, no shorter way exists.
 
 DFS can't promise this. It may find a long winding path first.
@@ -240,7 +243,8 @@ def fewest_ops(start, goal):
     return -1` },
   lc: [[1091, "The maze example, with 8 directions."], [994, "All rotten oranges start in the queue."], [542, "Start from every zero at once."], [752, "Each lock position is a node."], [127, "Words are nodes, one letter apart."]] });
 
-lesson({ id: "topological-sort", stage: 5, title: "Topological sort", mins: 30, viz: "topo",
+lesson({ id: "topological-sort", stage: 5, title: "Topological sort",
+  about: "Ordering tasks when some must come before others.", mins: 30, viz: "topo",
   body: `Some tasks must come before others. Which order works? And is there one at all?
 
 Draw an arrow from each task to the tasks that depend on it. Count the arrows coming **in** to each node. That number is its **in-degree**: how many things it's still waiting for.
@@ -318,7 +322,8 @@ print(order(["a", "b"], [("a", "b"), ("b", "a")]))` },
     return count if done == n else -1` },
   lc: [[1557, "Which nodes have in-degree 0?"], [207, "Can you finish every task?"], [210, "The example above. Watch the direction."], [2115, "Recipes wait for ingredients."], [802, "Reverse the arrows."]] });
 
-lesson({ id: "union-find", stage: 5, title: "Union find", mins: 30, viz: "dsu",
+lesson({ id: "union-find", stage: 5, title: "Union find",
+  about: "Merging groups and checking whether two items are connected.", mins: 30, viz: "dsu",
   body: `Connections arrive one at a time, and you keep being asked: "Are these two in the same group?" Running DFS after each new connection is too slow.
 
 **Union find** gives every group a leader. Each item points to a parent, and following the pointers up leads to the **leader**.
@@ -397,7 +402,8 @@ print(g.find(0) == g.find(2), g.find(0) == g.find(4))` },
     return extra` },
   lc: [[990, "Union the equals first, then check the rest."], [684, "The edge whose ends already share a leader."], [1319, "Count spare cables and groups."], [721, "Emails are the items."], [1584, "Sort edges by cost, then union."]] });
 
-lesson({ id: "dijkstra", stage: 5, title: "Dijkstra's algorithm", mins: 35, viz: "dijkstra",
+lesson({ id: "dijkstra", stage: 5, title: "Dijkstra's algorithm",
+  about: "Finding the cheapest path when edges have different costs.", mins: 35, viz: "dijkstra",
   body: `When edges have different costs, fewest edges isn't the same as cheapest. A detour over three quick roads can beat one slow road.
 
 **Dijkstra's algorithm** is BFS with the queue replaced by a **heap**. Always continue from the place you can reach most cheaply so far.

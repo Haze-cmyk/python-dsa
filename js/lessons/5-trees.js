@@ -1,4 +1,5 @@
-lesson({ id: "recursion", stage: 4, title: "Recursion", mins: 35, viz: "factorial",
+lesson({ id: "recursion", stage: 4, title: "Recursion",
+  about: "Functions that call themselves, base cases, and the call stack.", mins: 35, viz: "factorial",
   body: `You're in a cinema queue and want to know your position. You ask the person ahead for theirs and add one. They do the same. The first person says "I'm number 1", and the answers travel back.
 
 A recursive function has two parts:
@@ -58,7 +59,8 @@ print(quick(20), "took", quick.cache_info().misses, "calls")` },
     return out` },
   lc: [[509, "Write it plain, then add lru_cache."], [231, "Divide by two until you can't."], [50, "Halve the power each time."], [24, "Swap two, then recurse on the rest."], [779, "Each symbol depends on its parent."]] });
 
-lesson({ id: "tree-dfs", stage: 4, title: "Trees: depth first", mins: 40, viz: "treedfs",
+lesson({ id: "tree-dfs", stage: 4, title: "Trees: depth first",
+  about: "Preorder, inorder and postorder, and combining answers from subtrees.", mins: 40, viz: "treedfs",
   body: `A **binary tree** node has a value and up to two children, ~left~ and ~right~. The top node is the **root**, and nodes without children are **leaves**.
 
 Because each child is the root of a smaller tree, recursion fits perfectly. Most tree problems have the same shape: handle the empty tree, ask the left side, ask the right side, combine.
@@ -115,7 +117,8 @@ print("postorder", post(root))` },
     return count_leaves(root.left) + count_leaves(root.right)` },
   lc: [[104, "The first example above."], [226, "Swap the children, then recurse."], [100, "Walk both trees together."], [112, "Subtract on the way down."], [110, "Return the height, or -1 if unbalanced."], [543, "The best path may bend at any node."], [236, "Where do the two sides meet?"], [124, "Like diameter, with values and negatives."]] });
 
-lesson({ id: "tree-bfs", stage: 4, title: "Trees: level by level", mins: 25, viz: "treebfs",
+lesson({ id: "tree-bfs", stage: 4, title: "Trees: level by level",
+  about: "Visiting a tree one level at a time with a queue.", mins: 25, viz: "treebfs",
   body: `**Breadth-first search** visits all nodes at one depth before going deeper. A queue does the work: take a node from the front, add its children at the back.
 
 The key trick is to know where one level ends. At the start of each round, the queue holds **exactly one level**. So read ~len(queue)~ first, then process just that many nodes. The children you add meanwhile belong to the next round.
@@ -180,7 +183,8 @@ def level_max(root):
     return out` },
   lc: [[102, "The example above."], [637, "Average each row."], [111, "Stop at the first leaf."], [199, "The last node of each row."], [103, "Flip every second row."], [1161, "Track the best level."]] });
 
-lesson({ id: "bst", stage: 4, title: "Binary search trees", mins: 30, viz: "bst",
+lesson({ id: "bst", stage: 4, title: "Binary search trees",
+  about: "Trees where smaller values go left and larger values go right.", mins: 30, viz: "bst",
   body: `A **binary search tree** follows one rule: everything in the left subtree is smaller than the node, and everything in the right subtree is larger.
 
 So searching is a series of left/right decisions, each skipping a whole subtree. If the tree is balanced, that's O(log n). If you insert sorted numbers, the tree becomes one long chain and you're back to O(n). Type ~1 2 3 4 5~ in the visualizer to see it.
@@ -243,7 +247,8 @@ print(valid(tree([8, 3, 10, None, 9])))   # 9 is left of 8` },
     return best` },
   lc: [[700, "The search loop above."], [701, "The insert function above."], [108, "The middle item becomes the root."], [98, "Pass a range down."], [230, "Inorder, stop at k."], [235, "The first node between p and q."]] });
 
-lesson({ id: "heap", stage: 4, title: "Heaps", mins: 30, viz: "heap",
+lesson({ id: "heap", stage: 4, title: "Heaps",
+  about: "Getting the smallest item quickly, and top k problems.", mins: 30, viz: "heap",
   body: `A **heap** always gives you the smallest item fast. It doesn't keep everything sorted, which would be wasted work. It only promises that each parent is no larger than its children, so the smallest is always on top.
 
 It's a complete tree stored in a plain list. The children of index ~i~ are at ~2i + 1~ and ~2i + 2~. Adding an item puts it at the end and lets it **bubble up**. Removing the top moves the last item up and lets it **sink down**. Both are O(log n).
@@ -304,7 +309,8 @@ def join_ropes(lengths):
     return cost` },
   lc: [[1046, "A max-heap with negative numbers."], [703, "Keep a heap of size k."], [215, "The second example above."], [347, "Count, then top k by count."], [973, "Compare squared distances."], [621, "Always run the most frequent task."], [23, "A heap of the front nodes."], [295, "Two heaps, one for each half."]] });
 
-lesson({ id: "trie", stage: 4, title: "Tries", mins: 25, viz: "trie",
+lesson({ id: "trie", stage: 4, title: "Tries",
+  about: "Storing words by their letters to search by prefix.", mins: 25, viz: "trie",
   body: `A **trie** (say "try") stores words as paths. Words with the same beginning share the same path, so ~car~, ~card~ and ~care~ share c → a → r.
 
 Each node is a small dictionary from a letter to the next node, plus a mark that says "a word ends here". Without that mark you couldn't tell whether ~car~ is a word or only the start of ~card~.

@@ -1,4 +1,5 @@
-lesson({ id: "py-values", stage: 0, title: "Values and variables", mins: 15,
+lesson({ id: "py-values", stage: 0, title: "Values and variables",
+  about: "Numbers, text, true and false, and how to store them in variables.", mins: 15,
   body: `When you write ~age = 17~, Python creates the value ~17~ and sticks the name ~age~ on it. Later you can move that name to a different value. That's all that happens. Linked lists, later on, work the same way.
 
 You need four types to begin:
@@ -46,7 +47,8 @@ print(int("12") + 1)                    # text to number` },
     return hours, minutes` },
   lc: [[2235, "Your first submission. Return the sum."], [2469, "Turn two formulas into code and return a list."], [2413, "Use % to check whether n is even."], [2769, "Read slowly. The code is one line."]] });
 
-lesson({ id: "py-decisions", stage: 0, title: "Decisions and loops", mins: 20,
+lesson({ id: "py-decisions", stage: 0, title: "Decisions and loops",
+  about: "Using if, for and while to choose what runs and how often.", mins: 20,
   body: `~if~ runs code only when a condition is true. ~elif~ and ~else~ handle the other cases. Python uses **indentation** to know what belongs inside, so the four spaces are part of the meaning.
 
 Use ~for~ when you know what you're walking over. ~range(5)~ gives 0, 1, 2, 3, 4. It starts at 0 and stops **before** 5.
@@ -94,7 +96,8 @@ print("digit sum:", total)` },
     return count` },
   lc: [[412, "Check the 15 case before 3 and 5."], [1342, "A while loop with one if inside."], [1281, "Peel digits with % and //."], [2011, "Loop over the list and look for a + or -."]] });
 
-lesson({ id: "py-lists", stage: 0, title: "Lists and strings", mins: 25,
+lesson({ id: "py-lists", stage: 0, title: "Lists and strings",
+  about: "Storing many values in order, and reading them by index or slice.", mins: 25,
   body: `Most DSA problems hand you a list. Get comfortable reaching into it: ~nums[0]~ is the first item, ~nums[-1]~ is the last, and ~len(nums)~ is how many there are. So the last valid index is ~len(nums) - 1~.
 
 A **slice** copies a part: ~nums[1:4]~ takes indexes 1, 2, 3. As with ~range~, the end is left out.
@@ -150,7 +153,8 @@ print("hello"[::-1])                 # reversed copy` },
     return evens + odds` },
   lc: [[1929, "Lists can be joined with +."], [1470, "Append from two positions per round."], [1431, "Find the max once, then compare."], [344, "Swap the ends and walk inwards."], [58, "Try split(), or walk from the end."]] });
 
-lesson({ id: "py-functions", stage: 0, title: "Functions", mins: 20,
+lesson({ id: "py-functions", stage: 0, title: "Functions",
+  about: "Writing code once and calling it with different inputs.", mins: 20,
   body: `Every LeetCode answer is a function. You receive inputs as **parameters** and hand back the result with ~return~.
 
 ~return~ and ~print~ are different. ~print~ only shows something on screen. ~return~ gives the value back to whoever called the function. LeetCode checks what you **return**, so a function that only prints fails every test.
@@ -205,7 +209,8 @@ print(biggest, average)` },
     return second` },
   lc: [[1672, "sum() of each row, max() of those."], [2114, "Words = spaces + 1."], [1108, "replace(), or build with a list."], [1678, "Two replace() calls do it."]] });
 
-lesson({ id: "py-dicts", stage: 0, title: "Dictionaries and sets", mins: 25,
+lesson({ id: "py-dicts", stage: 0, title: "Dictionaries and sets",
+  about: "Looking values up by key, and counting things.", mins: 25,
   body: `A list finds things by position. A **dictionary** finds things by **key**: ~ages["Asha"]~. It gets there almost instantly, whether it holds ten keys or ten million. A lot of problems get much easier because of that.
 
 A **set** is like a dictionary with only keys. Use it to answer "have I seen this before?" and to remove duplicates.
@@ -265,7 +270,8 @@ print(grid[(2, 3)])` },
     return best` },
   lc: [[771, "Put the jewels in a set."], [1832, "A set of letters, then its length."], [1512, "Count how many equal numbers came before."], [2006, "Look up x - k and x + k in the counts."]] });
 
-lesson({ id: "py-classes", stage: 0, title: "Classes and references", mins: 25,
+lesson({ id: "py-classes", stage: 0, title: "Classes and references",
+  about: "Making your own objects, and what happens when two names point to the same one.", mins: 25,
   body: `You only need three things about classes for DSA.
 
 First, ~__init__~ runs when an object is created, and ~self~ means "this particular object". ~self.count = 0~ stores a value on it.

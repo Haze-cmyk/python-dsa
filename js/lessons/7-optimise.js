@@ -1,4 +1,5 @@
-lesson({ id: "dp-one", stage: 6, title: "Dynamic programming", mins: 45, viz: "robber",
+lesson({ id: "dp-one", stage: 6, title: "Dynamic programming",
+  about: "Saving answers to smaller problems, starting with one-dimensional DP.", mins: 45, viz: "robber",
   body: `Dynamic programming (DP) is recursion where you save the answers.
 
 You're robbing houses in a row but can't take two neighbours. At each house you have two options. Skip it and keep the best up to the previous house. Or take it and add the best from **two** houses back. So ~best[i] = max(best[i-1], best[i-2] + money[i])~. The code is that formula in a loop.
@@ -60,7 +61,8 @@ print(rob_table([2, 7, 9, 3, 1]), rob_small([2, 7, 9, 3, 1]))` },
     return min(best[-1], best[-2])` },
   lc: [[70, "The stairs from the quiz."], [746, "The exercise you just did."], [198, "The example above."], [213, "Solve twice: without the first, without the last."], [91, "Take one digit or two."], [139, "best[i]: can the first i letters be split?"], [300, "best[i]: the longest that ends at i."]] });
 
-lesson({ id: "knapsack", stage: 6, title: "Knapsack problems", mins: 40, viz: "coins",
+lesson({ id: "knapsack", stage: 6, title: "Knapsack problems",
+  about: "Choosing items to reach a total, with and without reuse.", mins: 40, viz: "coins",
   body: `You have coins of 1, 3 and 4 and must pay 6 with the fewest coins. Grabbing the biggest first gives 4 + 1 + 1, three coins. But 3 + 3 needs only two. Being greedy fails, so use DP over **amounts**.
 
 Let ~best[a]~ be the fewest coins that make the amount ~a~. The last coin was some ~c~, so before it you had ~a - c~. That gives ~best[a] = 1 + min(best[a - c])~ over all coins.
@@ -113,7 +115,8 @@ print(best_value([(1, 15), (3, 20), (4, 30)], 5))` },
     return possible[target]` },
   lc: [[322, "The first example above."], [279, "The coins are 1, 4, 9, 16..."], [518, "Count combinations: coins outside."], [416, "The exercise with target = half the sum."], [494, "Turn plus and minus into a subset sum."]] });
 
-lesson({ id: "dp-grid", stage: 6, title: "DP on grids and strings", mins: 40, viz: "lcs",
+lesson({ id: "dp-grid", stage: 6, title: "DP on grids and strings",
+  about: "Filling a table for grid paths and for comparing two strings.", mins: 40, viz: "lcs",
   body: `When a state needs **two** numbers, the memory becomes a table. For paths in a grid it's the row and the column. For two strings it's a position in each.
 
 Paths: you can move only right or down. To reach a cell you came from above or from the left, so ~ways[r][c] = ways[r-1][c] + ways[r][c-1]~.
@@ -184,7 +187,8 @@ print(paths(["...", ".#.", "..."]))` },
     return best[-1][-1]` },
   lc: [[62, "Paths without obstacles."], [64, "The exercise you just did."], [1143, "The first example above."], [5, "Grow outwards from each middle."], [72, "Insert, delete, replace: three neighbours."]] });
 
-lesson({ id: "greedy", stage: 6, title: "Greedy", mins: 30, viz: "jump",
+lesson({ id: "greedy", stage: 6, title: "Greedy",
+  about: "Taking the best choice at each step, and checking that it's correct.", mins: 30, viz: "jump",
   body: `A **greedy** algorithm makes the locally best choice at each step and never changes its mind. It's short and fast when it works. When it doesn't, you get a wrong answer, like with the coins in the knapsack lesson.
 
 So you need a reason to trust it. Ask: "If some perfect solution made a different choice here, could I swap in my choice without making it worse?" If yes, greedy is safe.
@@ -235,7 +239,8 @@ print(best_stretch([-2, 1, -3, 4, -1, 2, 1, -5, 4]))` },
     return count` },
   lc: [[455, "Sort both, feed the least greedy first."], [860, "Keep the small notes as long as you can."], [53, "The second example above."], [55, "The first example above."], [45, "Count when you must jump again."], [134, "If you run dry, no station before works either."], [763, "Know where each letter appears last."]] });
 
-lesson({ id: "intervals", stage: 6, title: "Intervals", mins: 25, viz: "merge",
+lesson({ id: "intervals", stage: 6, title: "Intervals",
+  about: "Merging, inserting and counting overlapping ranges.", mins: 25, viz: "merge",
   body: `An interval has a start and an end: a meeting, a booking, a range of numbers. The questions are always about overlap.
 
 Sort by start first. After that, an interval can overlap only with the group you're currently building. If it starts before the group ends, it belongs to the group, so stretch the end if needed. Otherwise the group is finished and a new one begins.
@@ -295,7 +300,8 @@ print(rooms_needed([(0, 30), (5, 10), (15, 20), (10, 16)]))` },
     return free` },
   lc: [[228, "A gentle start with ranges."], [56, "The first example above."], [57, "Before, overlapping, after."], [435, "Keep the most, remove the rest."], [452, "Sort by end, shoot at the end."], [986, "Two pointers over two calendars."]] });
 
-lesson({ id: "bits", stage: 6, title: "Bit manipulation", mins: 25, viz: "xor",
+lesson({ id: "bits", stage: 6, title: "Bit manipulation",
+  about: "AND, OR, XOR and shifts, and the problems that use them.", mins: 25, viz: "xor",
   body: `Computers store 13 as ~1101~: one 8, one 4, no 2, one 1. Working directly on these switches gives a few short and surprising solutions.
 - ~a & b~ is 1 only where **both** are 1
 - ~a | b~ is 1 where **either** is 1
@@ -353,12 +359,13 @@ print(power_of_two(64), power_of_two(48))` },
     return ones` },
   lc: [[136, "The first trick above."], [191, "The second trick above."], [461, "The exercise you just did."], [338, "Use the answer for n // 2."], [190, "Shift out of one, into the other."], [371, "XOR adds, AND finds the carries."]] });
 
-lesson({ id: "whats-next", stage: 6, title: "Mixed practice and next steps", mins: 30,
+lesson({ id: "whats-next", stage: 6, title: "Mixed practice and next steps",
+  about: "Mixed problems with no topic given, and how to keep practising.", mins: 30,
   body: `The problems below are mixed on purpose. Try to name the pattern before you write any code. The Cheat sheet page helps.
 
 One way to plan a week:
 - 4 days of new problems, one or two a day, mostly Medium
-- 2 days on problems you marked Revisit
+- 2 days redoing problems you found hard
 - 1 day off
 
 Once this feels comfortable, practise like it's an interview. Set a timer for 35 minutes, talk out loud, and use no autocomplete. Say the slow solution first, then its cost, then how to improve it.

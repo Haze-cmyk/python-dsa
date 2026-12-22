@@ -1,4 +1,5 @@
-lesson({ id: "stack", stage: 3, title: "Stacks", mins: 25, viz: "brackets",
+lesson({ id: "stack", stage: 3, title: "Stacks",
+  about: "Last in, first out: matching brackets, undo, and nested structures.", mins: 25, viz: "brackets",
   body: `You add a plate on top and take a plate from the top. The last one in is the first one out. Undo in a text editor works this way.
 
 A Python list is already a stack: ~append~ pushes, ~pop~ removes the top, and ~stack[-1]~ peeks at it. All are O(1).
@@ -46,7 +47,8 @@ print(balanced("(("))` },
     return "".join(stack)` },
   lc: [[20, "The example above."], [682, "Do exactly what each operation says."], [1047, "Compare with the top of the stack."], [155, "Store the minimum beside each value."], [150, "Pop two, compute, push back."], [394, "Push the unfinished text when a bracket opens."]] });
 
-lesson({ id: "monotonic-stack", stage: 3, title: "Monotonic stack", mins: 30, viz: "temps",
+lesson({ id: "monotonic-stack", stage: 3, title: "Monotonic stack",
+  about: "Finding the next greater or smaller element for every position.", mins: 30, viz: "temps",
   body: `For each day, how many days until a warmer one? Checking forward from every day is O(n²).
 
 Instead, let days **wait** on a stack until their answer arrives. When a warm day comes, it answers every colder day at the top of the stack. Those days leave, and the new day starts waiting.
@@ -90,7 +92,8 @@ print(days_until_warmer([30, 28, 27, 29, 33, 31]))` },
     return answer` },
   lc: [[496, "Solve for the big list, store in a dictionary."], [739, "The example above."], [503, "Walk the list twice for the circle."], [901, "Store the span next to the price."], [84, "Find the previous and next smaller bar."]] });
 
-lesson({ id: "queue", stage: 3, title: "Queues and deques", mins: 20, viz: "queue",
+lesson({ id: "queue", stage: 3, title: "Queues and deques",
+  about: "First in, first out, and Python's deque.", mins: 20, viz: "queue",
   body: `A **queue** is the line at a ticket counter. You join at the back and leave from the front.
 
 Don't use ~list.pop(0)~ for this, since it shifts every remaining item and costs O(n). Use ~deque~ (say "deck") from ~collections~. It's quick at **both** ends: ~append~, ~appendleft~, ~pop~ and ~popleft~ are all O(1).
@@ -149,7 +152,8 @@ def last_standing(n, k):
     return circle[0]` },
   lc: [[933, "The second example above."], [1700, "Simulate it, and notice when you're stuck."], [232, "Two stacks make a queue."], [225, "Rotate after each push."], [622, "Fixed array with a moving start."], [239, "A deque that stays in decreasing order."]] });
 
-lesson({ id: "linked-list", stage: 3, title: "Linked lists", mins: 35, viz: "reverse",
+lesson({ id: "linked-list", stage: 3, title: "Linked lists",
+  about: "Nodes that point to the next node, and how to reverse or edit the chain.", mins: 35, viz: "reverse",
   body: `In a linked list, items are scattered in memory. Each **node** holds a value and a reference to the next node. You keep only the first one, the **head**.
 
 You can't jump to the fifth item. You must follow the links one by one, so reaching an item is O(n). But inserting or removing right after a node you already hold is O(1): change one or two links and nothing shifts.
@@ -206,7 +210,8 @@ print(to_list(remove_value(build([7, 1, 7, 2]), 7)))` },
     return dummy.next` },
   lc: [[206, "The first example above."], [83, "Skip a node when it equals the next one."], [203, "The dummy example above."], [21, "Merge from the sorting lesson, with nodes."], [19, "Two pointers with a gap of n."], [2, "Add digit by digit with a carry."], [146, "Dictionary plus a doubly linked list."]] });
 
-lesson({ id: "fast-slow", stage: 3, title: "Fast and slow pointers", mins: 25, viz: "cycle",
+lesson({ id: "fast-slow", stage: 3, title: "Fast and slow pointers",
+  about: "Finding the middle of a linked list, or a cycle, with two speeds.", mins: 25, viz: "cycle",
   body: `Does a linked list ever end, or does it loop back on itself? You could store every node in a set, but there's a way with no extra memory.
 
 Send two runners. ~slow~ moves one step, ~fast~ moves two. If the list ends, ~fast~ reaches the end. If there's a loop, both get trapped inside. Then the gap between them shrinks by one each round, so they must meet.
