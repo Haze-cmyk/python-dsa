@@ -192,8 +192,9 @@
     $$(".site nav a").forEach((a) => a.toggleAttribute("aria-current", !l && a.getAttribute("href") === "#" + name)); scrollTo(0, 0); header(); if (jump) { const j = $("#" + jump); if (j.tagName === "DETAILS") j.open = true; j.scrollIntoView(); }
   }
   /* ---------- themes ---------- */
+  const VERSION = new URL(document.currentScript.src).search;
   const THEMES = [["light", "Light", "#fff"], ["dark", "Dark", "#17191d"], ["nord", "Nord", "#2e3440"], ["board", "Blackboard", "#23463b"]], root = document.documentElement;
-  function sheets() { const u = `cheatsheets/${root.dataset.theme}.png`; $$("a[data-sheet]").forEach((a) => { a.href = u; }); const i = $("img[data-sheet]"); if (i) i.src = u; }
+  function sheets() { const u = `cheatsheets/${root.dataset.theme}.png${VERSION}`; $$("a[data-sheet]").forEach((a) => { a.href = u; }); const i = $("img[data-sheet]"); if (i) i.src = u; }
   const showTheme = () => { $$(".theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === root.dataset.theme)); sheets(); };
   if (!THEMES.some((t) => t[0] === root.dataset.theme)) root.dataset.theme = "light";
   $(".theme div").innerHTML = THEMES.map(([k, t, c]) => `<button type="button" data-t="${k}"><i style="background:${c}"></i>${t}</button>`).join("");
