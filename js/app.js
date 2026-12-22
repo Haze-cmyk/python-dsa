@@ -29,21 +29,36 @@
   const small = (P) => `<span class="small">${meter(solvedOf(P), P.length)} ${solvedOf(P)}/${P.length}</span>`;
 
   /* ---------- pages ---------- */
+  let watch;
   function home() {
     const [a, b] = count(), n = nextUp(), all = a === LESSONS.length, doing = LESSONS.filter((l) => S.doing[l.id]).length;
-    const ball = (k, c, t) => `<div class="${c}"><b>${k}</b><span>${t}</span></div>`;
-    main.innerHTML = `<section class="banner"><div class="wrap"><h1>First Stop DSA</h1>
-      <p>Data structures and algorithms in Python, from your first variable to dynamic programming. Every lesson has code you can run and LeetCode problems to practise on.</p>
-      <p><a class="btn gold" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p>
-      <div class="cards"><div class="card"><h2>Lessons</h2><div class="balls">${ball(a, "g", "Completed")}${ball(doing, "y", "In progress")}${ball(LESSONS.length - a - doing, "", "Not started")}</div>${meter(a, LESSONS.length, doing)}<small>${LESSONS.length} total</small></div>
-      <div class="card"><h2>LeetCode problems</h2><div class="balls">${ball(b, "g", "Solved")}${ball(ALL.length - b, "", "Not solved")}</div>${meter(b, ALL.length)}<small>${ALL.length} total</small></div></div></div></section>
-      <nav class="wrap road" aria-label="Lessons">${STAGES.map((s, i) => { const L = LESSONS.filter((l) => l.stage === i);
-        return `<section class="sec" id="stage-${i + 1}"><div class="side"><h2>${s.name}</h2>${small(probsOf(L))}</div><ol class="line">${L.map((l) => { const P = probsOf([l]), k = solvedOf(P);
-          return `<li class="${state(l.id)}"><a href="#${l.id}">${esc(l.title)}</a><small>${k ? `${k} of ${P.length} problems solved` : `${P.length} problems`}, about ${l.mins} minutes</small><p>${esc(l.about)}</p></li>`; }).join("")}</ol></section>`; }).join("")}</nav>
+    const LAST = LESSONS.length;
+    main.innerHTML = `<section class="wrap intro"><h1>First Stop DSA</h1>
+      <p>Learn data structures and algorithms in Python, starting from your first variable. There are ${LAST} lessons. You can run all the code on the page, and each lesson ends with LeetCode problems to solve.</p>
+      <p><a class="btn gold" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p></section>
+      <section class="wrap finder"><h2>Pick any lesson. Binary search will find it in 6 looks or fewer.</h2>
+      <div class="strip">${LESSONS.map((l, k) => `<button type="button" data-k="${k}" class="${state(l.id)}" aria-label="Lesson ${k + 1}, ${esc(l.title)}">${k + 1}</button>`).join("")}</div>
+      <p class="say" role="status">${a || b ? `You've finished ${a} of ${LAST} lessons and solved ${b} of ${ALL.length} problems.` : "Press a number to try it."}</p></section>
+      <div class="wrap road">${STAGES.map((s, i) => { const L = LESSONS.filter((l) => l.stage === i);
+        return `<section class="sec" id="stage-${i + 1}"><div class="side"><h2>${s.name}</h2><p>${s.as}</p>${small(probsOf(L))}</div><div><nav class="draw" data-i="${i}" aria-label="${s.name}"></nav><p class="tip"></p></div></section>`; }).join("")}</div>
       <div class="wrap"><details class="move"><summary>Move your progress to another device</summary><p>Your progress is saved in this browser. Copy the code below, open this page on the other device, and paste it in.</p>
       <p><button type="button" class="btn" id="copy-save">Copy code</button></p>
       <form id="restore" class="inline"><label for="code-in">Paste code</label><input id="code-in" autocomplete="off"><button class="btn">Restore</button></form><p id="save-note" role="status"></p></details></div>`;
     const say = (t) => { $("#save-note").textContent = t; };
+    /* the roadmap drawings */
+    const tip = (el, l) => { const P = probsOf([l]), k = solvedOf(P); el.innerHTML = `<b>${esc(l.title)}.</b> ${esc(l.about)} <span>${k ? `${k} of ${P.length} problems solved` : `${P.length} problems`}, about ${l.mins} minutes.</span>`; };
+    const info = (l) => { const k = LESSONS.indexOf(l) + 1, st = state(l.id); return { n: k, cls: `${st}${l === n && !all ? " next" : ""}`, label: `Lesson ${k}: ${esc(l.title)}${st === "done" ? ", completed" : st ? ", in progress" : ""}` }; };
+    const draw = () => $$(".draw").forEach((d) => { const i = +d.dataset.i, L = LESSONS.filter((l) => l.stage === i), t = d.nextElementSibling, rest = L.includes(n) ? n : L[0]; d.innerHTML = CHALK.road(i, L, d.clientWidth, info); tip(t, rest);
+      const show = (e) => { const g = e.target.closest?.("a"); if (g) tip(t, LESSONS.find((l) => l.id === g.dataset.id)); }; d.onmouseover = show; d.onfocusin = show; });
+    let w = 0; watch?.disconnect(); watch = new ResizeObserver(() => { const now = $(".draw")?.clientWidth; if (now && now !== w) { w = now; draw(); } }); watch.observe($(".road")); w = $(".draw").clientWidth; draw();
+    /* binary search over the lesson numbers */
+    let timer; const cells = $$(".strip button"), sayIt = (h) => { $(".say").innerHTML = h; };
+    $(".strip").onclick = (e) => { const b0 = e.target.closest("button"); if (!b0) return; clearTimeout(timer); const t = +b0.dataset.k; let lo = 0, hi = LAST - 1, looks = 0;
+      cells.forEach((c, k) => { c.classList.remove("gone", "mid", "hit"); c.classList.toggle("want", k === t); });
+      const look = () => { if (!b0.isConnected) return; const m = (lo + hi) >> 1; looks++; cells.forEach((c, k) => { c.classList.toggle("gone", k < lo || k > hi); c.classList.toggle("mid", k === m); });
+        if (m === t) { cells[m].classList.add("hit"); sayIt(`Found ${t + 1} in ${looks} look${looks === 1 ? "" : "s"}. <a href="#${LESSONS[t].id}">Open ${esc(LESSONS[t].title)}</a>`); return; }
+        sayIt(`Look ${looks}: the middle is ${m + 1}. ${t + 1} is ${t > m ? "bigger" : "smaller"}, so cross out ${t > m ? `${lo + 1} to ${m + 1}` : `${m + 1} to ${hi + 1}`}.`); if (t > m) lo = m + 1; else hi = m - 1; timer = setTimeout(look, 1300); };
+      look(); };
     $("#copy-save").onclick = () => { const c = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); navigator.clipboard?.writeText(c).then(() => say("Copied."), () => { $("#code-in").value = c; say("Your browser blocked copying. The code is in the box, so copy it from there."); }) ?? (($("#code-in").value = c), say("Copy the code from the box.")); };
     $("#restore").onsubmit = (e) => { e.preventDefault(); try { load(JSON.parse(decodeURIComponent(escape(atob($("#code-in").value.trim()))))); save(); home(); $(".move").open = true; $("#save-note").textContent = "Progress restored."; } catch { say("That code didn't work. Check that you copied all of it."); } };
   }
@@ -65,7 +80,7 @@
   }
 
   function cheats() {
-    main.innerHTML = `<section class="wrap page"><h1>Cheat sheet</h1><p class="narrow">The image has the main patterns on one page. <a href="cheatsheet.png" download="dsa-cheatsheet.png">Download it</a> or <a href="cheatsheet.png" target="_blank" rel="noopener">open it full size</a>.</p><a class="sheet" href="cheatsheet.png" target="_blank" rel="noopener"><img src="cheatsheet.png" width="1600" height="2036" alt="One-page DSA cheat sheet: which pattern to use, code templates, time limits and Python costs. The same information is written out below."></a><h2>Which pattern is it?</h2><p class="narrow">Find the clue in the problem, then try the pattern next to it.</p><ul class="clues">${CLUES.map(([c, p, id]) => `<li><span>${c}</span><a href="#${id}">${p}</a></li>`).join("")}</ul>
+    main.innerHTML = `<section class="wrap page"><h1>Cheat sheet</h1><p class="narrow">The image has the main patterns on one page. <a href="cheatsheet.png" download="dsa-cheatsheet.png">Download it</a> or <a href="cheatsheet.png" target="_blank" rel="noopener">open it full size</a>.</p><a class="sheet" href="cheatsheet.png" target="_blank" rel="noopener"><img src="cheatsheet.png" width="1600" height="2040" alt="One-page DSA cheat sheet: which pattern to use, code templates, time limits and Python costs. The same information is written out below."></a><h2>Which pattern is it?</h2><p class="narrow">Find the clue in the problem, then try the pattern next to it.</p><ul class="clues">${CLUES.map(([c, p, id]) => `<li><span>${c}</span><a href="#${id}">${p}</a></li>`).join("")}</ul>
       <h2>How fast must it be?</h2><p class="narrow">Look at the largest n in the constraints. These limits are rough guides.</p><div class="limits">${LIMITS.map(([n, o, h, w]) => `<div><b>n ${n}</b><span><i style="width:${w}%"></i></span><em>${o}. ${h}</em></div>`).join("")}</div>
       <h2>What Python operations cost</h2><div class="scroll"><table class="costs"><thead><tr><th>Type</th><th>Operation</th><th>Time</th></tr></thead><tbody>${COSTS.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <h2>Words you'll meet</h2><dl class="words">${WORDS.map(([w, d]) => `<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl></section>`;
@@ -159,6 +174,7 @@
     const h = decodeURIComponent(location.hash.slice(1)), l = LESSONS.find((x) => x.id === h); editors = [];
     if (h === "main") return; const jump = /^stage-[1-7]$/.test(h) && h; $(".menu").open = false;
     const name = l ? "" : h in PAGES ? h : "";
+    document.body.classList.toggle("board", !l && !name);
     l ? lessonPage(l) : PAGES[name]();
     document.title = (l ? l.title + " | " : { problems: "Problems | ", cheatsheet: "Cheat sheet | ", resources: "Links | ", playground: "Playground | " }[name] || "") + "First Stop DSA";
     $$(".site nav a").forEach((a) => a.toggleAttribute("aria-current", !l && a.getAttribute("href") === "#" + name)); scrollTo(0, 0); header(); if (jump) $("#" + jump).scrollIntoView();

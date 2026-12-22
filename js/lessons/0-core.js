@@ -2,13 +2,13 @@
    Prose uses a tiny markup: ~code~, **bold**, "- " for list items, blank line for a new paragraph.
    lc is a list of [LeetCode number, tip]. After changing it, run: python3 tools/build_problems.py */
 const STAGES = [
-  { name: "Python you need" },
-  { name: "First tools" },
-  { name: "Search and pointers" },
-  { name: "Stacks, queues, links" },
-  { name: "Recursion and trees" },
-  { name: "Graphs and backtracking" },
-  { name: "Optimise" },
+  { name: "Python you need", as: "Drawn as a list" },
+  { name: "First tools", as: "Drawn as a hash map" },
+  { name: "Search and pointers", as: "Drawn as a sorted array" },
+  { name: "Stacks, queues, links", as: "Drawn as a linked list" },
+  { name: "Recursion and trees", as: "Drawn as a tree" },
+  { name: "Graphs and backtracking", as: "Drawn as a graph" },
+  { name: "Optimise", as: "Drawn as a DP table" },
 ];
 const LESSONS = [];
 const lesson = (o) => LESSONS.push(o);
