@@ -102,8 +102,8 @@
   }
 
   function playground() {
-    main.innerHTML = `<section class="wrap page"><h1>Playground</h1><p class="narrow">An empty editor for trying things out. Your code is saved in this browser.</p><div id="play"></div></section>`;
-    editor($("#play"), { key: "play", lines: 16, code: `def greet(names):\n    out = []\n    for name in names:\n        out.append("Hello " + name)\n    return out\n\nfor line in greet(["Asha", "Ben"]):\n    print(line)` });
+    main.innerHTML = `<section class="wrap page"><h1>Playground</h1><p class="narrow">Write any Python you like and run it. Your code is saved in this browser.</p><div id="play"></div></section>`;
+    editor($("#play"), { key: "play", lines: 16, code: 'print("hello")' });
   }
 
   /* ---------- code editor ---------- */

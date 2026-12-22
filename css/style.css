@@ -126,3 +126,4 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:700;padding:0;mar
   .limits div,.grow div{grid-template-columns:minmax(0,1fr);gap:2px}.grow{margin-top:8px}.viz{padding:12px}.cells{gap:3px}.cell em{font-size:15px}.stage{min-height:90px}}
 @media(prefers-reduced-motion:no-preference){.bars .cell i,.grow i{transition:height .25s,width .25s}}
 @media(max-width:400px){.logo{font-size:17px;gap:7px}.logo svg{width:24px;height:24px}.tools{gap:10px;font-size:15px}.find{padding:5px 9px;min-height:36px}.site>div{gap:0 8px}}
+#play .CodeMirror-scroll,#play textarea{min-height:280px}
