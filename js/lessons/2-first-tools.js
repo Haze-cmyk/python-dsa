@@ -1,23 +1,23 @@
 lesson({ id: "leetcode-start", stage: 1, title: "How LeetCode works",
   about: "What the LeetCode page looks like, how it tests your code, and what the error messages mean.", mins: 20,
-  body: `Open any problem and you'll see a description on the left and a code editor on the right. Choose **Python3** in the language menu. You'll need a free account to submit.
+  body: `When you open a problem you'll see the description on the left and a code editor on the right. Pick Python3 in the language menu. You need a free account to submit.
 
-The editor already contains ~class Solution~ with one method. Write your code inside that method and don't change its name. You can ignore hints like ~List[int]~. They only describe the types.
+The editor already has ~class Solution~ in it with one method. Write your code inside that method and leave its name alone. Bits like ~List[int]~ only tell you what type each input is, so you can ignore them for now.
 
-**Run** tries your code on the sample cases. **Submit** tries it on hidden ones. These are the replies you'll see:
-- Accepted: it passed everything
-- Wrong Answer: it shows an input that failed, so trace that input by hand
-- Time Limit Exceeded: your idea may be right but too slow. The next lesson is about this
-- Runtime Error: it crashed, often from an index out of range or from ~None~
+Run tries your code on the sample cases, and Submit tries it on a lot of hidden ones. You'll get one of these back:
+- Accepted means it passed everything
+- Wrong Answer shows you an input that failed, so work through that one by hand
+- Time Limit Exceeded means your code is too slow, even if the idea is right. The next lesson is about this
+- Runtime Error means it crashed, often because of an index out of range or a ~None~
 
-Use the same five steps every time:
-- Say the problem in your own words
-- Work a tiny example by hand
+If you don't know how to start a problem, try this:
+- Say what it's asking in your own words
+- Solve a tiny example by hand
 - Write down the slow, obvious solution
-- Ask what work is being repeated, and remove it
-- Test the edge cases: empty, one item, all the same, negatives
+- Look for work it does more than once, and try to avoid it
+- Test odd inputs, like an empty list, one item or negative numbers
 
-If you're still stuck after about 25 minutes, read a solution. Then close it and write it again yourself later that day. Try it once more in a few days.`,
+If you're still stuck after 25 minutes or so, read a solution. Then close it and write it yourself later that day, and try it again a few days after that.`,
   code: [
     { t: "What LeetCode does with your code", c: String.raw`class Solution:
     def largestGap(self, nums):          # they give you this line
@@ -31,7 +31,7 @@ If you're still stuck after about 25 minutes, read a solution. Then close it and
 print(Solution().largestGap([3, 9, 4, 5]) == 6)
 print(Solution().largestGap([7]) == 0)` },
   ],
-  traps: ["Printing the answer when you should return it.", "Typing ~input()~. LeetCode passes values in as parameters.", "Skipping the **Constraints** at the bottom. They tell you how fast your solution must be."],
+  traps: ["Printing the answer when you should return it.", "Typing ~input()~. LeetCode passes values in as parameters.", "Skipping the *Constraints* at the bottom. They tell you how fast your solution must be."],
   quiz: [
     { q: "You get Time Limit Exceeded. What does it tell you?", o: ["The answer is wrong", "The approach does too much work", "LeetCode is busy"], a: 1, w: "The code was still running when the time ran out. Look for repeated work." }],
   ex: { p: "Practise the LeetCode format. Fill in ~countPositive~ so it returns how many numbers are greater than zero.",
@@ -52,19 +52,19 @@ print(Solution().largestGap([7]) == 0)` },
 
 lesson({ id: "big-o", stage: 1, title: "Big O: measuring speed",
   about: "Estimating how much slower a program gets as the input grows.", mins: 25, viz: "bigo",
-  body: `If the input becomes ten times bigger, what happens to your code? Big O answers that with a formula in ~n~, the size of the input.
-- O(1): same work at any size. Looking up ~nums[3]~ or a dictionary key
-- O(log n): halve the problem each step. A million items take about 20 steps
-- O(n): look at each item once. One loop
-- O(n log n): good sorting
-- O(n²): every item against every other item. Two nested loops
-- O(2ⁿ): every possible subset. Only works for tiny inputs
+  body: `Big O describes what happens to your code when the input gets bigger. If you give it ten times as many items, does it take ten times as long, or a hundred times? We write the answer as a formula in ~n~, where n is the size of the input.
+- O(1) takes the same time at any size, like reading ~nums[3]~ or looking up a dictionary key
+- O(log n) halves the problem at every step, so a million items take about 20 steps
+- O(n) looks at each item once, like a single loop
+- O(n log n) is what good sorting takes
+- O(n²) compares every item with every other item, like two nested loops
+- O(2ⁿ) tries every possible subset, which only works for tiny inputs
 
-Keep the biggest term and drop constants: 3n + 10 is O(n). Steps that follow each other add up. Loops inside loops multiply.
+Only the biggest term counts and you drop the constants, so 3n + 10 is just O(n). If one loop comes after another you add them. If one loop is inside another you multiply.
 
-**Space** is measured the same way: how much extra memory you use, such as a dictionary with ~n~ keys.
+Memory is measured the same way. If you build a dictionary with ~n~ keys, that's O(n) extra space.
 
-The constraints in a problem tell you which speed you need. Roughly, n up to 20 allows O(2ⁿ), n up to 1,000 allows O(n²), and n up to 100,000 needs O(n log n) or better.`,
+LeetCode tells you the largest n in the constraints, and you can use it to guess how fast your code has to be. As a rough guide, O(2ⁿ) is fine for n up to 20 and O(n²) for n up to about 1,000. For 100,000 you need O(n log n) or better.`,
   code: [
     { t: "Count the steps yourself", c: String.raw`def one_loop(n):
     steps = 0
@@ -124,11 +124,11 @@ def big_list():
 
 lesson({ id: "arrays", stage: 1, title: "Arrays",
   about: "How lists sit in memory, and why inserting at the front is slow.", mins: 25, viz: "insert",
-  body: `A Python list is an **array**: its slots sit side by side in memory, like houses on a street. To find house number 500 the computer goes straight to the address, so reading ~nums[i]~ is O(1).
+  body: `A Python list is an *array*, which means its slots sit next to each other in memory like houses on a street. If you want house 500 you can go straight to it, so reading ~nums[i]~ is O(1).
 
-The price comes when you insert or delete in the middle. Every item after that spot has to shift over by one, which is O(n). Adding or removing at the **end** shifts nothing, so ~append~ and ~pop~ are O(1).
+Inserting or deleting in the middle is slower, because everything after that spot has to move over by one. That makes it O(n). At the end of the list there's nothing to move, so ~append~ and ~pop~ are O(1).
 
-Many array problems need one pass and a few variables that remember **the best so far**. Before each new item, ask: "What do I need to remember from everything I've already seen?" In the example, the only thing worth remembering is the lowest value.`,
+You can solve a lot of array problems by going through the list once and remembering a little about what you've seen so far. Before you write any code, work out what you'd need to remember. In the first example it's only the lowest temperature so far.`,
   code: [
     { t: "One pass, remember the best so far", c: String.raw`def biggest_rise(temps):
     """Largest increase from an earlier day to a later day."""
@@ -150,7 +150,7 @@ print(biggest_rise([12, 7, 9, 15, 6, 11]))` },
 
 print(remove_zeros([4, 0, 5, 0, 0, 6]))` },
   ],
-  spot: ["The problem says **in-place** or O(1) extra space: overwrite with a write position.", "The answer depends on earlier items only: one pass with a remembered value."],
+  spot: ["The problem says in-place or O(1) extra space: overwrite with a write position.", "The answer depends on earlier items only: one pass with a remembered value."],
   cost: "Read or write by index O(1). Append or pop at the end O(1). Insert, delete or search in the middle O(n).",
   traps: ["~nums = new_list~ inside a function doesn't change the caller's list. For in-place problems write ~nums[:] = new_list~.", "Starting ~best~ at 0 is wrong if all numbers can be negative. Start at ~nums[0]~."],
   quiz: [
@@ -181,16 +181,14 @@ print(remove_zeros([4, 0, 5, 0, 0, 6]))` },
 
 lesson({ id: "hash-maps", stage: 1, title: "Hash maps",
   about: "Finding pairs, duplicates and counts in one pass with a dictionary.", mins: 30, viz: "twosum",
-  body: `Python's ~dict~ and ~set~ are **hash maps**. A hash function turns a key into a slot number, so Python jumps straight to the slot. Adding, finding and deleting are all O(1) on average.
+  body: `Python's ~dict~ and ~set~ are both *hash maps*. A hash function turns each key into a slot number, so Python can go straight to the right slot without searching. Adding, finding and deleting all take O(1) on average.
 
-This removes the inner loop from a huge family of problems. Say you need two numbers that add up to 9. The slow way checks every pair. The fast way walks once, and at each number asks: "Have I already seen the partner I need?"
+Say you need two numbers that add up to 9. The slow way is to check every pair with two loops. With a hash map you go through the list once, and for each number you check whether you've already seen the one that completes it. You can watch this in the figure below.
 
-In the figure below, the list is never searched a second time.
-
-There are three common uses:
-- Seen before? Use a set
-- How many? Use a count dictionary or ~Counter~
-- Which ones belong together? Give each group a shared key and store lists in ~defaultdict(list)~`,
+You'll mostly use them in one of these ways:
+- a set, to check whether you've seen something before
+- a dictionary or ~Counter~, to count how many there are
+- a ~defaultdict(list)~, to put things that share a key into the same group`,
   code: [
     { t: "Find the partner in one pass", c: String.raw`def pair_with_sum(nums, target):
     where = {}                      # value -> its index
@@ -213,9 +211,9 @@ for w in words:
 
 print(list(groups.values()))` },
   ],
-  spot: ["You're about to write a second loop just to **find** something.", "The words **duplicate**, **count**, **frequency**, **anagram** or **pair** appear."],
+  spot: ["You're about to write a second loop just to find something.", "The words duplicate, count, frequency, anagram or pair appear."],
   cost: "Add, find, delete: O(1) on average. Memory: O(n).",
-  traps: ["Store the current item **after** checking for its partner, or an item may pair with itself.", "Keys must be unchangeable. Turn a list into a ~tuple~ before using it as a key."],
+  traps: ["Store the current item *after* checking for its partner, or an item may pair with itself.", "Keys must be unchangeable. Turn a list into a ~tuple~ before using it as a key."],
   quiz: [
     { q: "Target is 10 and you're looking at 3. What do you look up?", o: ["3", "7", "13"], a: 1, w: "The partner is target minus current: 10 - 3 = 7." },
     { q: "Best key for grouping anagrams?", o: ["The first letter", "The word length", "The letters in sorted order"], a: 2, w: "All anagrams of a word have identical sorted letters." }],
@@ -225,7 +223,7 @@ print(list(groups.values()))` },
     # pass 1: count characters
     # pass 2: find the first with count 1
     return None`,
-    hint: "In the second pass, loop over the **string** again and return the first character whose count is 1.",
+    hint: "In the second pass, loop over the *string* again and return the first character whose count is 1.",
     tests: [["first_unique('swiss')", "'w'"], ["first_unique('aabb')", "None"], ["first_unique('z')", "'z'"]],
     sol: String.raw`def first_unique(s):
     count = {}
@@ -239,13 +237,11 @@ print(list(groups.values()))` },
 
 lesson({ id: "prefix-sums", stage: 1, title: "Prefix sums",
   about: "Answering range sum questions quickly by adding everything up once.", mins: 25, viz: "prefix",
-  body: `Imagine a car's odometer. To know how far you drove between Tuesday and Friday, you don't add up each day. You subtract Tuesday's reading from Friday's.
+  body: `To find out how far a car went between Tuesday and Friday, you don't add up every trip. You take Friday's odometer reading and subtract Tuesday's.
 
-A **prefix sum** array is that odometer. ~prefix[i]~ holds the sum of the first ~i~ numbers. Then the sum from index ~l~ to ~r~ is ~prefix[r + 1] - prefix[l]~: one subtraction, whatever the length.
+A *prefix sum* array does the same thing for a list. ~prefix[i]~ holds the sum of the first ~i~ numbers, so the sum from index ~l~ to ~r~ is ~prefix[r + 1] - prefix[l]~. It's one subtraction however long the range is. We put an extra ~0~ at the front so that ranges starting at index 0 work the same as the others.
 
-Starting with an extra ~0~ at the front means ranges that begin at index 0 aren't a special case.
-
-You can also combine this with a hash map. If the running total now is 15, and it was 10 at some earlier moment, the items in between must add up to 5. So to count stretches that sum to ~k~, count how often you've seen ~total - k~ before.`,
+You can also use this together with a hash map. If your running total is 15 now and it was 10 at some earlier point, then the numbers in between add up to 5. So to count the stretches that add up to ~k~, you count how many times you've already seen ~total - k~.`,
   code: [
     { t: "Build once, answer many", c: String.raw`nums = [3, 1, 4, 1, 5]
 prefix = [0]
@@ -270,7 +266,7 @@ print(range_sum(0, 4))     # everything` },
 
 print(count_stretches([1, 2, 3, -3, 3], 3))` },
   ],
-  spot: ["Many questions about the sum of a range.", "Count or find a **subarray** with a given sum, especially when negatives are allowed."],
+  spot: ["Many questions about the sum of a range.", "Count or find a subarray with a given sum, especially when negatives are allowed."],
   cost: "Building O(n). Each range question O(1). Memory O(n).",
   traps: ["Off by one: with a leading 0, the range ~l..r~ is ~prefix[r + 1] - prefix[l]~.", "Forgetting ~{0: 1}~ misses stretches that start at index 0."],
   quiz: [

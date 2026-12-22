@@ -2,8 +2,8 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $("main"), KEY = "first-stop-dsa";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  /* tiny markup: ~code~, **bold**, "- " lists, blank line = new paragraph */
-  const inline = (s) => esc(s).replace(/~([^~]+)~/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  /* tiny markup: ~code~, *italic*, "- " lists, blank line = new paragraph */
+  const inline = (s) => esc(s).split("~").map((t, i) => (i % 2 ? `<code>${t}</code>` : t.replace(/\*([^*]+)\*/g, "<i>$1</i>"))).join("");
   const prose = (s) => s.split("\n\n").map((p) => {
     const lines = p.split("\n"), text = lines.filter((l) => !l.startsWith("- ")), items = lines.filter((l) => l.startsWith("- "));
     return (text.length ? `<p>${inline(text.join(" "))}</p>` : "") + (items.length ? `<ul>${items.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>` : "");
@@ -34,7 +34,7 @@
     const [a, b] = count(), n = nextUp(), all = a === LESSONS.length, doing = LESSONS.filter((l) => S.doing[l.id]).length;
     const LAST = LESSONS.length; let view = "list"; try { view = localStorage.getItem(KEY + "-view") || view; } catch {}
     main.innerHTML = `<section class="wrap intro"><h1>Learn DSA in Python</h1>
-      <p>This course starts with your first Python variable and ends with dynamic programming. Go through the lessons in order. Each one has a short explanation, code you can run, and LeetCode problems to solve.</p>
+      <p>This is a DSA course for people who have never done any before. You start with Python variables and finish with dynamic programming, and you can run all the code right here on the page. At the end of every lesson there are LeetCode problems on the same topic.</p>
       <p class="go"><a class="btn dark" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p>
       <p class="far">${meter(a, LAST, doing)} ${a} of ${LAST} lessons done, ${b} of ${ALL.length} problems solved</p></section>
       <div class="wrap views"><h2>Lessons</h2><div class="seg" role="group" aria-label="Show lessons as"><button type="button" data-v="list" aria-pressed="${view === "list"}">List</button><button type="button" data-v="map" aria-pressed="${view === "map"}">Map</button></div></div>

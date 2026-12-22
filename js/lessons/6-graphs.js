@@ -1,15 +1,15 @@
 lesson({ id: "backtracking", stage: 5, title: "Backtracking",
   about: "Building every subset, combination or ordering, and cutting off dead ends.", mins: 40, viz: "subsets",
-  body: `Some problems really do need every possibility: all subsets, all orders, every way to fill a board. **Backtracking** explores them one choice at a time and undoes each choice before trying the next.
+  body: `Some problems really do want you to try everything, like all the subsets of a list or every way to fill a board. With *backtracking* you build one answer a choice at a time, and undo each choice before you try the next.
 
-It's always the same three lines:
-- Choose: add an option to the current path
-- Explore: call yourself to make the next choice
-- Undo: remove the option, so the path is clean again
+The code nearly always has these three steps:
+- Choose something and add it to the current path
+- Call the function again to make the next choice
+- Undo it, so the path is clean for the next option
 
-Picture a tree where each level is one decision and each path from the top is one candidate. You walk that tree depth first.
+It helps to picture a tree where each level is a choice and each path down from the top is one possible answer. Your code walks through that tree depth first.
 
-This is slow: 2ⁿ subsets, n! orders. What helps is **pruning**, which means leaving a branch the moment it can't succeed. If numbers are positive and the sum is already too big, don't go deeper.`,
+This is slow, since there are 2ⁿ subsets of n items and n! ways to order them. You can save a lot of time by giving up on a path as soon as you know it can't work, which is called *pruning*. For example, if all the numbers are positive and your sum is already too big, there's no point adding more.`,
   code: [
     { t: "All subsets", c: String.raw`def subsets(nums):
     out = []
@@ -48,7 +48,7 @@ print(subsets([1, 2, 3]))` },
 
 print(combos([2, 3, 5], 8))` },
   ],
-  spot: ["**All** possible, **every** combination, **generate**.", "Small limits, such as n up to about 15 or 20.", "Puzzles: queens, sudoku, word search."],
+  spot: ["All possible, every combination, generate.", "Small limits, such as n up to about 15 or 20.", "Puzzles: queens, sudoku, word search."],
   cost: "Subsets O(n × 2ⁿ). Permutations O(n × n!). Memory O(depth) beside the output.",
   traps: ["~out.append(path)~ saves the same list every time, and it ends up empty. Save ~path[:]~.", "Every ~append~ needs a matching ~pop~ after the call.", "For duplicates in the input, sort and skip equal neighbours on the same level."],
   quiz: [
@@ -85,15 +85,15 @@ print(combos([2, 3, 5], 8))` },
 
 lesson({ id: "graph-dfs", stage: 5, title: "Graphs: explore and count",
   about: "Storing a graph, visiting every node once, and counting islands.", mins: 40, viz: "islands",
-  body: `Cities and roads, people and friendships, web pages and links: all are **graphs**. The things are **nodes** and the connections are **edges**. Edges may have a direction, like following someone, or not, like friendship.
+  body: `Cities and the roads between them make a *graph*, and so do people and their friendships. The things are called *nodes* and the connections are called *edges*. An edge can go one way, like following someone, or both ways, like being friends.
 
-Problems usually give you a list of edges. Turn it into an **adjacency list**, a dictionary from each node to its neighbours. That's nearly always your first step.
+Most problems give you a list of edges. The first thing to do is turn it into an *adjacency list*, a dictionary that gives you the neighbours of each node.
 
-Then explore. **DFS** goes as far as it can, then returns. Unlike trees, graphs can have loops, so you must keep a ~visited~ set, or you'll walk in circles forever.
+After that you can explore it. Depth-first search goes as far as it can and then comes back, the same as on a tree. The difference is that a graph can have loops, so you need a ~visited~ set to stop you going around in circles.
 
-A **grid** is also a graph. Each cell is a node, and its neighbours are up, down, left and right.
+A grid is a graph too. Each cell is a node, and its neighbours are the cells above, below, left and right of it.
 
-To count separate groups, loop over all nodes. Each time you meet an unvisited one, you've found a new group, so explore all of it before you go on.`,
+To count separate groups, loop over all the nodes. When you find one you haven't visited, that's a new group, so add one to the count and explore the whole group before you carry on.`,
   code: [
     { t: "Build the graph, then explore", c: String.raw`from collections import defaultdict
 
@@ -143,9 +143,9 @@ print("separate groups:", groups)` },
 
 print(islands([[1, 1, 0], [0, 0, 0], [1, 0, 1]]))` },
   ],
-  spot: ["**Connected**, **group**, **region**, **reachable**.", "A grid with land and water, colours or walls."],
+  spot: ["Connected, group, region, reachable.", "A grid with land and water, colours or walls."],
   cost: "O(nodes + edges). For a grid, O(rows × columns).",
-  traps: ["Mark a node visited **when you enter it**, not after its neighbours.", "Check the borders before reading ~grid[r][c]~. Negative indexes don't crash in Python; they wrap around.", "Very large grids can hit the recursion limit. Use your own stack or BFS."],
+  traps: ["Mark a node visited *when you enter it*, not after its neighbours.", "Check the borders before reading ~grid[r][c]~. Negative indexes don't crash in Python; they wrap around.", "Very large grids can hit the recursion limit. Use your own stack or BFS."],
   quiz: [
     { q: "Why does DFS on a graph need a visited set when a tree doesn't?", o: ["Graphs are bigger", "Graphs can have loops", "It's faster"], a: 1, w: "Without it, A → B → A → B would never end." }],
   ex: { p: "Write ~biggest_island(grid)~. It returns the number of cells in the largest group of 1s connected up, down, left or right. Return 0 if there are none.",
@@ -177,15 +177,13 @@ print(islands([[1, 1, 0], [0, 0, 0], [1, 0, 1]]))` },
 
 lesson({ id: "graph-bfs", stage: 5, title: "Shortest path with BFS",
   about: "Finding the fewest steps when every step costs the same.", mins: 35, viz: "bfsgrid",
-  body: `When every step costs the same, **BFS finds the shortest path**. It visits everything 1 step away, then everything 2 steps away, and so on. So the first time it reaches the goal, no shorter way exists.
+  body: `If every step costs the same, breadth-first search finds the shortest path. It visits everything one step away, then everything two steps away, and so on, so the first time it reaches the goal there can't be a shorter way. Depth-first search might get there by a long route first.
 
-DFS can't promise this. It may find a long winding path first.
+The code is the same queue you used for trees, plus a ~visited~ set. Either store the distance next to each position, or go through the queue one level at a time.
 
-The code is the queue pattern you know from trees, plus a ~visited~ set. Store the distance with each position, or process the queue one level at a time.
+Some problems have several starting points. Put them all in the queue before you begin, and each cell will end up with the distance to the start that's nearest to it. This is called multi-source BFS.
 
-Many starting points? Put them all in the queue at the beginning. The ripples spread together, and each cell gets its distance to the **nearest** start. This is called multi-source BFS.
-
-The graph is often hidden. In a puzzle, each arrangement is a node and each legal move is an edge. "Fewest moves" then means BFS.`,
+You won't always be told that something is a graph. In a puzzle, each arrangement of the pieces can be a node and each legal move an edge, so if a problem asks for the fewest moves, think of BFS.`,
   code: [
     { t: "Fewest steps through a maze", c: String.raw`from collections import deque
 
@@ -210,9 +208,9 @@ print(fewest_steps(["..#",
                     ".#.",
                     "..."]))` },
   ],
-  spot: ["**Fewest** steps, moves or changes, where each costs the same.", "Something spreads each minute: fire, rot, infection."],
+  spot: ["Fewest steps, moves or changes, where each costs the same.", "Something spreads each minute: fire, rot, infection."],
   cost: "O(nodes + edges) time and memory.",
-  traps: ["Mark visited when you **add** to the queue, not when you remove. Otherwise the same cell is added many times.", "If steps have different costs, BFS gives wrong answers. Use Dijkstra."],
+  traps: ["Mark visited when you *add* to the queue, not when you remove. Otherwise the same cell is added many times.", "If steps have different costs, BFS gives wrong answers. Use Dijkstra."],
   quiz: [
     { q: "Why is the first arrival in BFS the shortest?", o: ["Queues are fast", "Everything nearer has already been visited", "It checks all paths"], a: 1, w: "BFS finishes all cells at distance d before any at distance d + 1." }],
   ex: { p: "Write ~fewest_ops(start, goal)~. You may add 1 or double the number. Return the fewest operations to get from ~start~ to ~goal~ (start ≤ goal). Never go above the goal.",
@@ -245,16 +243,16 @@ def fewest_ops(start, goal):
 
 lesson({ id: "topological-sort", stage: 5, title: "Topological sort",
   about: "Ordering tasks when some must come before others.", mins: 30, viz: "topo",
-  body: `Some tasks must come before others. Which order works? And is there one at all?
+  body: `You have a list of tasks, and some of them have to be done before others. You want an order that works, if there is one.
 
-Draw an arrow from each task to the tasks that depend on it. Count the arrows coming **in** to each node. That number is its **in-degree**: how many things it's still waiting for.
+Draw an arrow from each task to the ones that depend on it. Then count how many arrows come in to each task. This is called its *in-degree*, and it tells you how many things the task is still waiting for.
 
-Now repeat:
-- Take any task with in-degree 0. Nothing blocks it
-- Do it, and lower the in-degree of everything that depended on it
-- Any task that drops to 0 becomes ready
+Then keep doing this:
+- Take any task with an in-degree of 0, since nothing is holding it up
+- Do it, and take one off the in-degree of every task that depended on it
+- If any of those are now 0, they're ready too
 
-If you finish every task, you have a valid order. If you run out of ready tasks early, the rest are waiting for each other in a **cycle**, and no order exists. This is known as Kahn's algorithm.`,
+If you get through all the tasks, you've found an order that works. If you run out of ready tasks before that, the ones left over are waiting for each other in a cycle, and there's no order that works. This method is called Kahn's algorithm.`,
   code: [
     { t: "Find an order, or discover there is none", c: String.raw`from collections import defaultdict, deque
 
@@ -281,9 +279,9 @@ print(order(["shoes", "socks", "shirt", "tie"],
             [("socks", "shoes"), ("shirt", "tie")]))
 print(order(["a", "b"], [("a", "b"), ("b", "a")]))` },
   ],
-  spot: ["**Prerequisite**, **depends on**, **before**, build order.", "Detect a cycle in a graph with directions."],
+  spot: ["Prerequisite, depends on, before, build order.", "Detect a cycle in a graph with directions."],
   cost: "O(nodes + edges).",
-  traps: ["Check the direction. LeetCode's ~[a, b]~ often means b comes **before** a.", "Include nodes that appear in no rule. They're ready from the start."],
+  traps: ["Check the direction. LeetCode's ~[a, b]~ often means b comes *before* a.", "Include nodes that appear in no rule. They're ready from the start."],
   quiz: [
     { q: "There are tasks left but none has in-degree 0. What does that mean?", o: ["You're done", "There's a cycle", "Start again"], a: 1, w: "Each remaining task waits for another remaining task." }],
   ex: { p: "Write ~rounds(n, rules)~. Tasks are 0 to n-1 and rules are (before, after) pairs. In each round you can do every ready task at once. Return the number of rounds, or -1 if it's impossible.",
@@ -324,17 +322,17 @@ print(order(["a", "b"], [("a", "b"), ("b", "a")]))` },
 
 lesson({ id: "union-find", stage: 5, title: "Union find",
   about: "Merging groups and checking whether two items are connected.", mins: 30, viz: "dsu",
-  body: `Connections arrive one at a time, and you keep being asked: "Are these two in the same group?" Running DFS after each new connection is too slow.
+  body: `Imagine connections between people coming in one at a time, and after each one you're asked whether two people are in the same group. Running a full search every time would be too slow.
 
-**Union find** gives every group a leader. Each item points to a parent, and following the pointers up leads to the **leader**.
-- ~find(x)~ returns the leader of x
-- ~union(a, b)~ makes one leader point to the other
+With *union find*, every group has a leader. Each item points to a parent, and if you keep following the parents up you get to the leader.
+- ~find(x)~ tells you the leader of x
+- ~union(a, b)~ joins two groups by making one leader point to the other
 
-Two items are in the same group exactly when they have the same leader.
+If two items have the same leader, they're in the same group.
 
-Two small tricks make it almost O(1). **Path compression**: during ~find~, point items closer to the leader. **Union by size**: hang the smaller group under the larger one.
+There are two small changes that make it almost O(1). While ~find~ is walking up, it can move the items it passes closer to the leader, which is called *path compression*. And when you join two groups, you hang the smaller one under the larger one.
 
-Also, if ~union(a, b)~ finds that both already have the same leader, this edge closes a **loop**.`,
+You can also use it to find loops. If ~union(a, b)~ sees that both already have the same leader, then adding that edge makes a loop.`,
   code: [
     { t: "The whole thing in a few lines", c: String.raw`class Groups:
     def __init__(self, n):
@@ -364,9 +362,9 @@ print(g.union(0, 1), g.union(1, 2), g.union(0, 2))
 print("groups:", g.count)
 print(g.find(0) == g.find(2), g.find(0) == g.find(4))` },
   ],
-  spot: ["Groups that only ever **merge**.", "Which extra edge creates a cycle?", "Cheapest way to connect everything: sort edges, union them (Kruskal's algorithm)."],
+  spot: ["Groups that only ever merge.", "Which extra edge creates a cycle?", "Cheapest way to connect everything: sort edges, union them (Kruskal's algorithm)."],
   cost: "Almost O(1) per operation. Memory O(n).",
-  traps: ["Connect the **leaders**, not the items themselves.", "Union find can't undo a merge."],
+  traps: ["Connect the *leaders*, not the items themselves.", "Union find can't undo a merge."],
   quiz: [
     { q: "~find(3)~ and ~find(8)~ return the same number. That means:", o: ["3 points directly to 8", "They're in the same group", "There's a cycle"], a: 1, w: "The same leader means the same group." }],
   ex: { p: "Write ~extra_cables(n, cables)~. Computers are 0 to n-1. Return how many cables are unnecessary because their two ends were already connected.",
@@ -404,13 +402,13 @@ print(g.find(0) == g.find(2), g.find(0) == g.find(4))` },
 
 lesson({ id: "dijkstra", stage: 5, title: "Dijkstra's algorithm",
   about: "Finding the cheapest path when edges have different costs.", mins: 35, viz: "dijkstra",
-  body: `When edges have different costs, fewest edges isn't the same as cheapest. A detour over three quick roads can beat one slow road.
+  body: `When roads take different amounts of time, the path with the fewest roads isn't always the quickest. Three fast roads can beat one slow one.
 
-**Dijkstra's algorithm** is BFS with the queue replaced by a **heap**. Always continue from the place you can reach most cheaply so far.
+*Dijkstra's algorithm* is breadth-first search with a heap where the queue was. You always carry on from the place that's cheapest to reach so far.
 
-Why is that safe? Suppose the cheapest open place costs 7. Any other route to it would have to pass through a place that already costs 7 or more. With no negative edges, it can't get cheaper, so 7 is final.
+Say the cheapest place in the heap costs 7. Every other route to it goes through some place that already costs 7 or more, and as long as no road has a negative cost, going further can't make it cheaper. So 7 has to be the final answer for that place.
 
-Each time you settle a place, look at its neighbours. If going through here is cheaper than their best known cost, update it and push it on the heap. Old entries stay in the heap. Simply skip them when they come out.`,
+Each time you take a place out, look at its neighbours. If it's cheaper to reach one of them through here than any way you've found before, save the new cost and push it onto the heap. The old entry stays in there too, so skip it when it comes out.`,
   code: [
     { t: "Cheapest cost to every place", c: String.raw`import heapq
 
@@ -436,12 +434,12 @@ graph = {
 }
 print(cheapest(graph, "A"))` },
   ],
-  spot: ["**Cheapest**, **fastest** or **least effort** path with different costs.", "The cost of a path can only grow as it gets longer."],
+  spot: ["Cheapest, fastest or least effort path with different costs.", "The cost of a path can only grow as it gets longer."],
   cost: "O(edges × log nodes).",
-  traps: ["It fails with negative costs. Bellman-Ford handles those.", "Put the cost **first** in the tuple, or the heap sorts by name."],
+  traps: ["It fails with negative costs. Bellman-Ford handles those.", "Put the cost *first* in the tuple, or the heap sorts by name."],
   quiz: [
     { q: "All edges cost 1. What's the simplest correct choice?", o: ["Dijkstra", "BFS", "DFS"], a: 1, w: "With equal costs, BFS already finds the shortest path and needs no heap." }],
-  ex: { p: "Write ~travel_time(roads, start, goal)~. Each road is (a, b, minutes) and works **both ways**. Return the fewest minutes, or -1 if the goal can't be reached.",
+  ex: { p: "Write ~travel_time(roads, start, goal)~. Each road is (a, b, minutes) and works *both ways*. Return the fewest minutes, or -1 if the goal can't be reached.",
     starter: String.raw`import heapq
 from collections import defaultdict
 

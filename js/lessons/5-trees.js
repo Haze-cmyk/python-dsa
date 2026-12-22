@@ -1,16 +1,16 @@
 lesson({ id: "recursion", stage: 4, title: "Recursion",
   about: "Functions that call themselves, base cases, and the call stack.", mins: 35, viz: "factorial",
-  body: `You're in a cinema queue and want to know your position. You ask the person ahead for theirs and add one. They do the same. The first person says "I'm number 1", and the answers travel back.
+  body: `Say you're in a long cinema queue and want to know what number you are. You ask the person in front of you for their number and add one. They don't know either, so they ask the person in front of them. Eventually the first person says "I'm number 1", and the answers come back down the line to you.
 
-A recursive function has two parts:
-- Base case: a version so small that you know the answer
-- Recursive case: call yourself on something **smaller**, then use that result
+A recursive function works like that. It has two parts:
+- The *base case* is an input so small that you already know the answer
+- The *recursive case* calls the same function on something smaller and uses the result
 
-Each call waits, with its own variables, on the **call stack** until the call it made returns. The visualizer shows calls piling up and then finishing in reverse order.
+While a call is waiting for the one it made, it sits on the *call stack* with its own variables. In the visualizer you can watch the calls pile up and then finish in reverse order.
 
-Don't try to trace every level in your head. Assume the smaller call gives the right answer, and work out what to do with it.
+Don't try to follow every level in your head, because you'll get lost. Assume the smaller call gives you the right answer, and think about what you'd do with it.
 
-If the same smaller question is asked again and again, save its answer. That's **memoization**, and ~@lru_cache~ does it for you. Dynamic programming, later on, is built on this.`,
+Sometimes a function keeps asking the same small question again and again. You can save each answer the first time and reuse it, which is called *memoization*. In Python, ~@lru_cache~ does it for you. You'll need this for dynamic programming later.`,
   code: [
     { t: "Base case, smaller case", c: String.raw`def total(nums):
     if not nums:                       # base case
@@ -61,16 +61,16 @@ print(quick(20), "took", quick.cache_info().misses, "calls")` },
 
 lesson({ id: "tree-dfs", stage: 4, title: "Trees: depth first",
   about: "Preorder, inorder and postorder, and combining answers from subtrees.", mins: 40, viz: "treedfs",
-  body: `A **binary tree** node has a value and up to two children, ~left~ and ~right~. The top node is the **root**, and nodes without children are **leaves**.
+  body: `Each node in a *binary tree* has a value and up to two children, called ~left~ and ~right~. The node at the top is the *root*, and a node with no children is a *leaf*.
 
-Because each child is the root of a smaller tree, recursion fits perfectly. Most tree problems have the same shape: handle the empty tree, ask the left side, ask the right side, combine.
+Every child is the root of its own smaller tree, so recursion works well here. In most tree problems you deal with the empty tree first, then get the answers from the left and right sides and combine them.
 
-**Depth-first search** goes all the way down one branch before trying the next. The only difference between the three orders is when you handle the node itself:
-- Preorder: node, left, right. Used for copying a tree
-- Inorder: left, node, right. Gives sorted order in a search tree
-- Postorder: left, right, node. Used when a parent needs its children's answers first
+*Depth-first search* goes all the way down one branch before it tries the next one. You can do it in three orders, depending on when you deal with the node itself:
+- Preorder does the node, then left, then right. You'd use it to copy a tree
+- Inorder does left, then the node, then right. In a search tree this gives you the values in sorted order
+- Postorder does left, then right, then the node. You need it when a parent depends on the answers from its children
 
-When you're stuck, ask: "If both children already gave me their answers, what would I do with them?"`,
+If you get stuck on a tree problem, imagine both children have already given you their answers, and work out what you'd do with them.`,
   code: [
     { t: "Ask left, ask right, combine", pre: "tree", c: String.raw`def depth(node):
     if node is None:
@@ -100,7 +100,7 @@ print("postorder", post(root))` },
   ],
   spot: ["The input is ~root: Optional[TreeNode]~.", "The answer for a node depends on its subtrees: depth, sum, balance.", "Something about a path from root to leaf."],
   cost: "O(n) time. Memory O(height): log n for a balanced tree, n for a chain.",
-  traps: ["Always handle ~node is None~ first.", "A leaf has **no** children. A node with one child isn't a leaf.", "Sometimes the best answer passes **through** a node while you return something else to the parent. Keep the best in an outer variable."],
+  traps: ["Always handle ~node is None~ first.", "A leaf has *no* children. A node with one child isn't a leaf.", "Sometimes the best answer passes *through* a node while you return something else to the parent. Keep the best in an outer variable."],
   quiz: [
     { q: "You need each child's height before the parent's. Which order?", o: ["Preorder", "Inorder", "Postorder"], a: 2, w: "Postorder handles both children before the node." }],
   ex: { p: "Write ~count_leaves(root)~. It returns how many nodes have no children.", pre: "tree",
@@ -119,11 +119,11 @@ print("postorder", post(root))` },
 
 lesson({ id: "tree-bfs", stage: 4, title: "Trees: level by level",
   about: "Visiting a tree one level at a time with a queue.", mins: 25, viz: "treebfs",
-  body: `**Breadth-first search** visits all nodes at one depth before going deeper. A queue does the work: take a node from the front, add its children at the back.
+  body: `*Breadth-first search* visits every node on one level before it goes down to the next. You do it with a queue, taking a node from the front and adding its children at the back.
 
-The key trick is to know where one level ends. At the start of each round, the queue holds **exactly one level**. So read ~len(queue)~ first, then process just that many nodes. The children you add meanwhile belong to the next round.
+The part people miss is how to tell where a level ends. At the start of each round, the queue holds one whole level and nothing else. So check ~len(queue)~ first and take out only that many nodes. The children you add along the way belong to the next round.
 
-Use level order when the question talks about rows, levels, the nearest leaf, or what you'd see from the side. The first leaf BFS meets is the closest one, so it can stop early.`,
+Use this when a problem mentions rows or levels, or asks what you'd see looking at the tree from the side. It's also good for finding the leaf closest to the root, because the first leaf you reach is the closest one and you can stop there.`,
   code: [
     { t: "One list per level", pre: "tree", c: String.raw`from collections import deque
 
@@ -146,7 +146,7 @@ def levels(root):
 
 print(levels(tree([8, 3, 10, 1, 6, None, 14])))` },
   ],
-  spot: ["**Level**, **row**, **depth**, **right side view**.", "The nearest or minimum depth of something."],
+  spot: ["Level, row, depth, right side view.", "The nearest or minimum depth of something."],
   cost: "O(n) time. Memory O(width), up to about n/2 at the bottom row.",
   traps: ["~range(len(queue))~ is worked out once, before children are added. That's what makes it correct.", "Don't add ~None~ children to the queue."],
   quiz: [
@@ -185,13 +185,13 @@ def level_max(root):
 
 lesson({ id: "bst", stage: 4, title: "Binary search trees",
   about: "Trees where smaller values go left and larger values go right.", mins: 30, viz: "bst",
-  body: `A **binary search tree** follows one rule: everything in the left subtree is smaller than the node, and everything in the right subtree is larger.
+  body: `In a *binary search tree*, everything to the left of a node is smaller than it, and everything to the right is larger. When you search, you go left or right at each node and skip the other side completely.
 
-So searching is a series of left/right decisions, each skipping a whole subtree. If the tree is balanced, that's O(log n). If you insert sorted numbers, the tree becomes one long chain and you're back to O(n). Type ~1 2 3 4 5~ in the visualizer to see it.
+If the tree is balanced, that takes O(log n). But if you insert numbers that are already sorted, you get one long chain and you're back to O(n). Type ~1 2 3 4 5~ in the visualizer to see it happen.
 
-Two facts solve most problems:
-- **Inorder traversal gives sorted order.** "The k-th smallest" is the k-th node visited
-- **Every node has a range** it must fit in. Going left lowers the upper limit, going right raises the lower limit`,
+Two things about these trees will help you with most of the problems:
+- An inorder traversal visits the values in sorted order, so the k-th smallest value is the k-th node you visit
+- Every node has a range it has to fit in. Going left lowers the top of that range, and going right raises the bottom`,
   code: [
     { t: "Search and insert", pre: "tree", c: String.raw`def find(node, target):
     while node and node.val != target:
@@ -249,13 +249,13 @@ print(valid(tree([8, 3, 10, None, 9])))   # 9 is left of 8` },
 
 lesson({ id: "heap", stage: 4, title: "Heaps",
   about: "Getting the smallest item quickly, and top k problems.", mins: 30, viz: "heap",
-  body: `A **heap** always gives you the smallest item fast. It doesn't keep everything sorted, which would be wasted work. It only promises that each parent is no larger than its children, so the smallest is always on top.
+  body: `A *heap* is for when you keep needing the smallest item. It doesn't sort everything, because that would be more work than you need. It only makes sure that no parent is larger than its children, and that puts the smallest item at the top.
 
-It's a complete tree stored in a plain list. The children of index ~i~ are at ~2i + 1~ and ~2i + 2~. Adding an item puts it at the end and lets it **bubble up**. Removing the top moves the last item up and lets it **sink down**. Both are O(log n).
+The whole tree is stored in an ordinary list, where the children of index ~i~ are at ~2i + 1~ and ~2i + 2~. A new item goes in at the end and moves up until it fits. When you take the top off, the last item takes its place and moves down until it fits. Both are O(log n).
 
-In Python, use ~heapq~ on a normal list. It's a **min**-heap. For a **max**-heap, the trick that works everywhere is to push negative numbers.
+In Python you use ~heapq~ on a normal list, and it gives you the smallest item first. If you want the largest first, push negative numbers.
 
-The top-k trick: to keep the k largest items, use a **min**-heap of size k. The top is the weakest of your best. When something better arrives, the weakest leaves.`,
+To keep the k largest items out of many, use a heap of size k. The smallest of the ones you're keeping sits at the top, so when a better item comes along, that's the one you throw out.`,
   code: [
     { t: "heapq in practice", c: String.raw`import heapq
 
@@ -280,7 +280,7 @@ def k_largest(nums, k):
 
 print(k_largest([5, 12, 3, 20, 8, 15], 3))` },
   ],
-  spot: ["**K largest**, **k closest**, **k most frequent**.", "Repeatedly take the smallest or largest while new items arrive.", "Merge several sorted lists."],
+  spot: ["K largest, k closest, k most frequent.", "Repeatedly take the smallest or largest while new items arrive.", "Merge several sorted lists."],
   cost: "Push and pop O(log n). Peek O(1). heapify O(n). Top k from n items O(n log k).",
   traps: ["A heap list isn't sorted. Only ~heap[0]~ is guaranteed.", "For a max-heap with negatives, flip the sign again when you pop.", "Tied tuples compare the next field. Add a counter if that field can't be compared."],
   quiz: [
@@ -311,11 +311,11 @@ def join_ropes(lengths):
 
 lesson({ id: "trie", stage: 4, title: "Tries",
   about: "Storing words by their letters to search by prefix.", mins: 25, viz: "trie",
-  body: `A **trie** (say "try") stores words as paths. Words with the same beginning share the same path, so ~car~, ~card~ and ~care~ share c → a → r.
+  body: `A *trie* (say "try") stores words as paths. Words that start the same way share the start of the path, so ~car~, ~card~ and ~care~ all go through c, a and r.
 
-Each node is a small dictionary from a letter to the next node, plus a mark that says "a word ends here". Without that mark you couldn't tell whether ~car~ is a word or only the start of ~card~.
+Each node is a small dictionary that takes you from a letter to the next node. It can also have a mark that says a word ends here. Without the mark you couldn't tell whether someone added ~car~ or whether it's just the start of ~card~.
 
-Looking up a word takes one step per letter, no matter how many words are stored. And a trie quickly answers a question a set can't: **does anything start with this?**`,
+Looking up a word takes one step per letter, no matter how many words are in there. A set can do that too, but it can't quickly tell you whether any word starts with ~ca~, and a trie can.`,
   code: [
     { t: "A trie from plain dictionaries", c: String.raw`class Trie:
     def __init__(self):
@@ -343,7 +343,7 @@ print(t.walk("ca") is not None)       # something starts with ca
 print("#" in t.walk("ca"))            # but "ca" isn't a word
 print("#" in t.walk("car"))` },
   ],
-  spot: ["**Prefix**, **starts with**, autocomplete.", "Searching a letter grid for many words at once."],
+  spot: ["Prefix, starts with, autocomplete.", "Searching a letter grid for many words at once."],
   cost: "Insert and search O(length of the word). Memory: up to one node per letter stored.",
   traps: ["Forgetting the end mark makes every prefix look like a word.", "If you only need exact words, a set is simpler."],
   quiz: [

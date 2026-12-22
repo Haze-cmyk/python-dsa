@@ -1,5 +1,5 @@
 /* Course data starts here. Each stage file calls lesson({...}) once per lesson.
-   Prose uses a tiny markup: ~code~, **bold**, "- " for list items, blank line for a new paragraph.
+   Prose uses a tiny markup: ~code~, *italic*, "- " for list items, blank line for a new paragraph.
    lc is a list of [LeetCode number, tip]. After changing it, run: python3 tools/build_problems.py */
 const STAGES = [
   { name: "Python you need", as: "Drawn as a list" },

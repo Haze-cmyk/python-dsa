@@ -1,12 +1,10 @@
 lesson({ id: "stack", stage: 3, title: "Stacks",
   about: "Last in, first out: matching brackets, undo, and nested structures.", mins: 25, viz: "brackets",
-  body: `You add a plate on top and take a plate from the top. The last one in is the first one out. Undo in a text editor works this way.
+  body: `Think of a pile of plates. You put new plates on top and you take plates from the top, so the last one you put down is the first one you pick up. Undo in a text editor works the same way.
 
-A Python list is already a stack: ~append~ pushes, ~pop~ removes the top, and ~stack[-1]~ peeks at it. All are O(1).
+You can use a normal Python list as a *stack*. ~append~ puts something on top, ~pop~ takes the top item off, and ~stack[-1]~ looks at it without removing it. All three are O(1).
 
-Use a stack when the **most recent unfinished thing** must be finished first. Brackets are the perfect example. In ~{[()]}~, each closing bracket must match the most recent one still open.
-
-Try your own bracket string in the visualizer, including a broken one.`,
+A stack is what you want when the thing you started last has to be finished first. Brackets are like that. In ~{[()]}~, every closing bracket has to match the last one that's still open. Try your own brackets in the visualizer, and break them on purpose to see what happens.`,
   code: [
     { t: "Do the brackets match?", c: String.raw`def balanced(text):
     partner = {")": "(", "]": "[", "}": "{"}
@@ -49,13 +47,13 @@ print(balanced("(("))` },
 
 lesson({ id: "monotonic-stack", stage: 3, title: "Monotonic stack",
   about: "Finding the next greater or smaller element for every position.", mins: 30, viz: "temps",
-  body: `For each day, how many days until a warmer one? Checking forward from every day is O(n²).
+  body: `You have a list of temperatures, and for each day you want to know how many days it is until a warmer one. If you search forward from every day, that's O(n²).
 
-Instead, let days **wait** on a stack until their answer arrives. When a warm day comes, it answers every colder day at the top of the stack. Those days leave, and the new day starts waiting.
+Instead, let the days wait on a stack until a warmer day turns up. When one does, it's the answer for every colder day at the top of the stack. Those days come off, and the new day goes on and starts waiting.
 
-The stack's temperatures never go up from bottom to top. A stack that keeps its order like this is called **monotonic**. Each day is pushed once and popped at most once, so the whole thing is O(n).
+If you look at the stack from bottom to top, the temperatures never go up. A stack that stays in order like this is called *monotonic*. Every day goes on once and comes off at most once, so the whole thing is O(n).
 
-Store **indexes**, not values. With an index you can always look up the value, and you can also compute distances.`,
+Store the indexes on the stack and not the temperatures. You can always look up a temperature from its index, and you need the indexes to count the days between them.`,
   code: [
     { t: "Days until a warmer day", c: String.raw`def days_until_warmer(temps):
     answer = [0] * len(temps)
@@ -69,7 +67,7 @@ Store **indexes**, not values. With an index you can always look up the value, a
 
 print(days_until_warmer([30, 28, 27, 29, 33, 31]))` },
   ],
-  spot: ["**Next greater**, **next smaller**, **previous greater**.", "How far can this bar stretch before something blocks it?"],
+  spot: ["Next greater, next smaller, previous greater.", "How far can this bar stretch before something blocks it?"],
   cost: "O(n) time and O(n) memory.",
   traps: ["Decide what happens with equal values. ~<~ keeps them waiting, ~<=~ pops them.", "Items still on the stack at the end have no answer. Set the default first."],
   quiz: [
@@ -94,13 +92,13 @@ print(days_until_warmer([30, 28, 27, 29, 33, 31]))` },
 
 lesson({ id: "queue", stage: 3, title: "Queues and deques",
   about: "First in, first out, and Python's deque.", mins: 20, viz: "queue",
-  body: `A **queue** is the line at a ticket counter. You join at the back and leave from the front.
+  body: `A *queue* works like the line at a ticket counter, where you join at the back and get served from the front.
 
-Don't use ~list.pop(0)~ for this, since it shifts every remaining item and costs O(n). Use ~deque~ (say "deck") from ~collections~. It's quick at **both** ends: ~append~, ~appendleft~, ~pop~ and ~popleft~ are all O(1).
+You could use ~list.pop(0)~ for this, but it has to move every other item along by one, so it's O(n). Use ~deque~ from ~collections~ instead (it's pronounced "deck"). It can add and remove at both ends with ~append~, ~appendleft~, ~pop~ and ~popleft~, and all of them are O(1).
 
-Queues are the engine of **breadth-first search**, which you'll use for trees, graphs and shortest paths. For now, get used to the four operations.
+You'll need queues for breadth-first search, which comes up with trees, graphs and shortest paths. For now, just get used to the four operations.
 
-A deque can also hold a **sliding window**: new items enter at the back, and items that are too old leave from the front.`,
+A deque is also handy for a sliding window. New items go in at the back, and the ones that are too old come out at the front.`,
   code: [
     { t: "The four operations", c: String.raw`from collections import deque
 
@@ -154,16 +152,16 @@ def last_standing(n, k):
 
 lesson({ id: "linked-list", stage: 3, title: "Linked lists",
   about: "Nodes that point to the next node, and how to reverse or edit the chain.", mins: 35, viz: "reverse",
-  body: `In a linked list, items are scattered in memory. Each **node** holds a value and a reference to the next node. You keep only the first one, the **head**.
+  body: `The items in a linked list can be anywhere in memory. Each *node* holds a value and a reference to the next node, and all you keep is the first one, called the *head*.
 
-You can't jump to the fifth item. You must follow the links one by one, so reaching an item is O(n). But inserting or removing right after a node you already hold is O(1): change one or two links and nothing shifts.
+You can't jump straight to the fifth item. You have to follow the links one at a time, so getting to an item is O(n). On the other hand, if you already have a node, adding or removing the one after it is O(1), because you only change a link or two and nothing has to move.
 
-Almost every problem here uses three moves:
-- Walk: ~node = node.next~ until it's ~None~
-- Rewire: save the next node **before** you overwrite the link
-- Dummy node: put a fake node before the head, so removing the first item isn't a special case
+Most linked list problems use some mix of these:
+- Walking along the list with ~node = node.next~ until you get to ~None~
+- Changing a link, after you've saved the next node so you don't lose it
+- Putting a fake *dummy node* before the head, so that removing the first item works like removing any other
 
-Drawing the boxes and arrows on paper helps a lot here.`,
+Draw the boxes and arrows on paper while you do these. It really helps.`,
   code: [
     { t: "Reverse a list", pre: "list", c: String.raw`def reverse(head):
     prev = None
@@ -212,13 +210,13 @@ print(to_list(remove_value(build([7, 1, 7, 2]), 7)))` },
 
 lesson({ id: "fast-slow", stage: 3, title: "Fast and slow pointers",
   about: "Finding the middle of a linked list, or a cycle, with two speeds.", mins: 25, viz: "cycle",
-  body: `Does a linked list ever end, or does it loop back on itself? You could store every node in a set, but there's a way with no extra memory.
+  body: `How can you tell if a linked list ends, or if it loops back on itself? You could put every node you visit in a set, but there's a way that needs no extra memory.
 
-Send two runners. ~slow~ moves one step, ~fast~ moves two. If the list ends, ~fast~ reaches the end. If there's a loop, both get trapped inside. Then the gap between them shrinks by one each round, so they must meet.
+Use two pointers, where ~slow~ moves one step at a time and ~fast~ moves two. If the list ends, ~fast~ gets to the end. If there's a loop, both of them end up going around in it, and ~fast~ catches up by one step every round until they meet.
 
-The same idea finds the **middle**. When ~fast~ reaches the end, ~slow~ has gone half as far, so it's standing on the middle node.
+You can find the middle the same way. When ~fast~ gets to the end, ~slow~ has gone half as far, so it's on the middle node.
 
-These two tools together solve problems like "is this list a palindrome?": find the middle, reverse the second half, and compare.`,
+Some problems need both this and reversing. To check whether a list is a palindrome, for example, you find the middle, reverse the second half and compare the two halves.`,
   code: [
     { t: "Find the middle", pre: "list", c: String.raw`def middle(head):
     slow = fast = head
@@ -248,7 +246,7 @@ print(has_loop(a))` },
   traps: ["Check ~fast and fast.next~, in that order.", "Compare nodes with ~is~. Two different nodes can hold the same value."],
   quiz: [
     { q: "The list has 7 nodes. When fast reaches the last node, slow is on node:", o: ["3", "4", "7"], a: 1, w: "Fast went from node 1 to 7 in three double steps, so slow took three steps from 1 to 4." }],
-  ex: { p: "Write ~from_end(head, k)~. It returns the **value** of the k-th node from the end (k = 1 is the last), in one pass. Assume k is valid.", pre: "list",
+  ex: { p: "Write ~from_end(head, k)~. It returns the *value* of the k-th node from the end (k = 1 is the last), in one pass. Assume k is valid.", pre: "list",
     starter: String.raw`def from_end(head, k):
     lead = head
     trail = head

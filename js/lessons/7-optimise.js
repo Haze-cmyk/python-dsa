@@ -1,16 +1,16 @@
 lesson({ id: "dp-one", stage: 6, title: "Dynamic programming",
   about: "Saving answers to smaller problems, starting with one-dimensional DP.", mins: 45, viz: "robber",
-  body: `Dynamic programming (DP) is recursion where you save the answers.
+  body: `Dynamic programming, or DP, sounds harder than it is. It's recursion where you save the answers so you don't work them out twice.
 
-You're robbing houses in a row but can't take two neighbours. At each house you have two options. Skip it and keep the best up to the previous house. Or take it and add the best from **two** houses back. So ~best[i] = max(best[i-1], best[i-2] + money[i])~. The code is that formula in a loop.
+Say you're robbing a row of houses, but you can't rob two that are next to each other. At each house you can skip it and keep the best total you had at the house before. Or you can rob it and add the money to the best total from two houses back. That gives you ~best[i] = max(best[i-1], best[i-2] + money[i])~, and the code is that line in a loop.
 
-Answer these questions in order, on paper, before you code:
-- State: what does ~best[i]~ mean, in one plain sentence?
-- Choice: what options do I have at step i?
-- Formula: how does ~best[i]~ use smaller answers?
-- Start: which smallest answers do I already know?
+Before you code a DP problem, try to answer these on paper:
+- What does ~best[i]~ mean? You should be able to say it in one sentence
+- What can I choose at step i?
+- How do I get ~best[i]~ from smaller answers?
+- Which answers do I already know at the start?
 
-There are two ways to write it. **Top down** is the recursion with ~@lru_cache~. **Bottom up** fills a table from small to large. Start with top down, since it's closer to how you think. Then try bottom up.`,
+You can write it in two ways. *Top down* is normal recursion with ~@lru_cache~ on it, and *bottom up* fills in a table from the smallest answer to the largest. Most people find top down easier at first because it's closer to how you'd explain the problem, so start there.`,
   code: [
     { t: "Top down: recursion that remembers", c: String.raw`from functools import lru_cache
 
@@ -40,7 +40,7 @@ def rob_small(money):
 
 print(rob_table([2, 7, 9, 3, 1]), rob_small([2, 7, 9, 3, 1]))` },
   ],
-  spot: ["**How many ways**, **largest**, **smallest**, **is it possible**.", "Each choice affects what you can choose later, so greedy fails.", "The plain recursion asks the same question many times."],
+  spot: ["How many ways, largest, smallest, is it possible.", "Each choice affects what you can choose later, so greedy fails.", "The plain recursion asks the same question many times."],
   cost: "Number of states × work per state. Here O(n) time and O(1) memory.",
   traps: ["Coding before you can say what ~best[i]~ means in a sentence.", "Wrong starting values. Check your table by hand for a tiny input.", "~lru_cache~ needs unchangeable arguments: pass indexes, not lists."],
   quiz: [
@@ -63,15 +63,15 @@ print(rob_table([2, 7, 9, 3, 1]), rob_small([2, 7, 9, 3, 1]))` },
 
 lesson({ id: "knapsack", stage: 6, title: "Knapsack problems",
   about: "Choosing items to reach a total, with and without reuse.", mins: 40, viz: "coins",
-  body: `You have coins of 1, 3 and 4 and must pay 6 with the fewest coins. Grabbing the biggest first gives 4 + 1 + 1, three coins. But 3 + 3 needs only two. Being greedy fails, so use DP over **amounts**.
+  body: `You have coins worth 1, 3 and 4, and you want to pay 6 with as few coins as possible. If you always grab the biggest coin you get 4 + 1 + 1, which is three coins. But 3 + 3 only needs two, so we need something better than grabbing the biggest.
 
-Let ~best[a]~ be the fewest coins that make the amount ~a~. The last coin was some ~c~, so before it you had ~a - c~. That gives ~best[a] = 1 + min(best[a - c])~ over all coins.
+Let ~best[a]~ be the fewest coins that add up to ~a~. Whatever the last coin was, call it ~c~, you had ~a - c~ before you added it. So ~best[a] = 1 + min(best[a - c])~, trying every coin.
 
-This family is called **knapsack**: items, a limit, and a goal. Two questions decide the code.
+Problems where you pick items to reach some limit are called *knapsack* problems. To write the code you need to know two things.
 
-Can an item be reused? If yes (coins), go through the amounts from small to large. If each item can be used once, go from **large to small**, so an item can't be counted twice.
+First, can you use an item more than once? If you can, like with coins, go through the amounts from small to large. If you can't, go from large to small, so the same item doesn't get counted twice.
 
-What do you want? Fewest: use ~min~. Most value: use ~max~. Number of ways: use ~+~. Possible or not: use ~or~. The loops stay the same.`,
+Second, what are you looking for? Use ~min~ for the fewest items, ~max~ for the most value, ~+~ to count the ways, and ~or~ to check if it's possible at all. The loops are the same for all of them.`,
   code: [
     { t: "Fewest coins, reuse allowed", c: String.raw`def fewest_coins(coins, amount):
     best = [0] + [float("inf")] * amount
@@ -93,12 +93,12 @@ print(fewest_coins([1, 3, 4], 6))` },
 
 print(best_value([(1, 15), (3, 20), (4, 30)], 5))` },
   ],
-  spot: ["Choose items to hit or stay under a **total**.", "Split numbers into two equal halves.", "The target number is small enough to loop over."],
+  spot: ["Choose items to hit or stay under a total.", "Split numbers into two equal halves.", "The target number is small enough to loop over."],
   cost: "O(items × limit) time. O(limit) memory with one row.",
-  traps: ["Looping small to large in the use-once version counts an item several times.", "Counting **combinations**: put the coin loop outside. Counting **orders**: put the amount loop outside."],
+  traps: ["Looping small to large in the use-once version counts an item several times.", "Counting *combinations*: put the coin loop outside. Counting *orders*: put the amount loop outside."],
   quiz: [
     { q: "Each item can be used once. In which direction do you loop over space?", o: ["Small to large", "Large to small", "It doesn't matter"], a: 1, w: "Going down, ~best[space - weight]~ still belongs to the time before this item." }],
-  ex: { p: "Write ~can_make(nums, target)~. All numbers are positive and each can be used **at most once**. Return True if some of them add up to exactly ~target~.",
+  ex: { p: "Write ~can_make(nums, target)~. All numbers are positive and each can be used *at most once*. Return True if some of them add up to exactly ~target~.",
     starter: String.raw`def can_make(nums, target):
     possible = [True] + [False] * target
     for x in nums:
@@ -117,15 +117,15 @@ print(best_value([(1, 15), (3, 20), (4, 30)], 5))` },
 
 lesson({ id: "dp-grid", stage: 6, title: "DP on grids and strings",
   about: "Filling a table for grid paths and for comparing two strings.", mins: 40, viz: "lcs",
-  body: `When a state needs **two** numbers, the memory becomes a table. For paths in a grid it's the row and the column. For two strings it's a position in each.
+  body: `Sometimes you need two numbers to describe where you are, and then your saved answers turn into a table. In a grid the two numbers are the row and the column. With two strings they're how far you've got in each one.
 
-Paths: you can move only right or down. To reach a cell you came from above or from the left, so ~ways[r][c] = ways[r-1][c] + ways[r][c-1]~.
+Take paths through a grid where you can only move right or down. You must have come into a cell from above or from the left, so ~ways[r][c] = ways[r-1][c] + ways[r][c-1]~.
 
-Two strings: find the longest common subsequence, meaning letters that appear in both in the same order, gaps allowed. Let ~best[i][j]~ be the answer for the first ~i~ letters of one and the first ~j~ of the other.
-- If the last letters match, use them: ~best[i-1][j-1] + 1~
-- If not, drop one letter from either word: ~max(best[i-1][j], best[i][j-1])~
+For two strings, a common problem is the *longest common subsequence*. You're looking for the most letters that appear in both strings in the same order, and gaps are allowed. Let ~best[i][j]~ be the answer for the first ~i~ letters of one and the first ~j~ letters of the other.
+- If the last two letters match, use them both and you get ~best[i-1][j-1] + 1~
+- If they don't, leave out a letter from one word or the other and take ~max(best[i-1][j], best[i][j-1])~
 
-The extra row and column of zeros stand for the empty string, and they remove all border checks. Spell-checkers and ~git diff~ rest on this family of ideas.`,
+The table has an extra row and column of zeros for the empty string. It means you don't have to check for the edges in your code. Spell-checkers and ~git diff~ use ideas very close to this one.`,
   code: [
     { t: "Longest common subsequence", c: String.raw`def common(a, b):
     rows, cols = len(a) + 1, len(b) + 1
@@ -189,13 +189,13 @@ print(paths(["...", ".#.", "..."]))` },
 
 lesson({ id: "greedy", stage: 6, title: "Greedy",
   about: "Taking the best choice at each step, and checking that it's correct.", mins: 30, viz: "jump",
-  body: `A **greedy** algorithm makes the locally best choice at each step and never changes its mind. It's short and fast when it works. When it doesn't, you get a wrong answer, like with the coins in the knapsack lesson.
+  body: `A *greedy* algorithm takes whatever looks best at each step and never goes back on it. When that works, the code is short and fast. When it doesn't, you get a wrong answer, like with the coins in the knapsack lesson.
 
-So you need a reason to trust it. Ask: "If some perfect solution made a different choice here, could I swap in my choice without making it worse?" If yes, greedy is safe.
+So before you use it, you need a reason to believe it works. Imagine someone has a perfect solution that made a different choice at this step. If you could swap in your choice without making their solution any worse, greedy is safe.
 
-Take jumping along a row, where each number is your maximum jump. You don't need to choose jumps at all. Keep one number: the **farthest** place you can reach. If you ever stand beyond it, you're stuck.
+Here's one where it works. You're jumping along a row, and each number is the furthest you can jump from that spot. You don't have to decide which jumps to make. Just keep track of the furthest spot you can reach, and if you ever get to a spot beyond that, you're stuck.
 
-A practical test before you trust an idea: write the brute force too, and compare both on small random inputs.`,
+If you aren't sure about a greedy idea, write the slow version that tries everything as well, and compare the two on a lot of small random inputs.`,
   code: [
     { t: "Can you reach the end?", c: String.raw`def can_reach(jumps):
     farthest = 0
@@ -218,7 +218,7 @@ print(best_stretch([-2, 1, -3, 4, -1, 2, 1, -5, 4]))` },
   ],
   spot: ["Sorting makes the best next choice obvious.", "One running value is enough to decide.", "DP works, but n is too large for it."],
   cost: "Usually O(n), or O(n log n) with sorting.",
-  traps: ["Trusting greedy because it passes the samples.", "Sorting by the wrong thing. To fit in the most meetings, sort by **end** time, not by start or length."],
+  traps: ["Trusting greedy because it passes the samples.", "Sorting by the wrong thing. To fit in the most meetings, sort by *end* time, not by start or length."],
   quiz: [
     { q: "Which problem breaks with greedy?", o: ["Fewest coins from 1, 3, 4", "Farthest reachable position", "Most meetings in one room"], a: 0, w: "For 6, greedy uses 4 + 1 + 1, but 3 + 3 is better." }],
   ex: { p: "Write ~max_meetings(times)~. Each meeting is (start, end), and one may start exactly when another ends. Return the most meetings one person can attend.",
@@ -241,13 +241,13 @@ print(best_stretch([-2, 1, -3, 4, -1, 2, 1, -5, 4]))` },
 
 lesson({ id: "intervals", stage: 6, title: "Intervals",
   about: "Merging, inserting and counting overlapping ranges.", mins: 25, viz: "merge",
-  body: `An interval has a start and an end: a meeting, a booking, a range of numbers. The questions are always about overlap.
+  body: `An interval is anything with a start and an end, like a meeting or a hotel booking. The problems are nearly always about which ones overlap.
 
-Sort by start first. After that, an interval can overlap only with the group you're currently building. If it starts before the group ends, it belongs to the group, so stretch the end if needed. Otherwise the group is finished and a new one begins.
+Start by sorting them by their start. Then go through them in order, building up one group at a time. If the next interval starts before the current group ends, it's part of the group, and you may have to move the group's end. If it doesn't, that group is finished and you start a new one.
 
-Two intervals overlap when ~a.start < b.end~ and ~b.start < a.end~. It helps to think of the opposite: they do **not** overlap when one ends before the other starts.
+Two intervals overlap when ~a.start < b.end~ and ~b.start < a.end~. If that's hard to remember, think of when they don't overlap, which is when one of them ends before the other starts.
 
-Read carefully whether touching counts. Do 1-3 and 3-5 overlap? The answer decides between ~<~ and ~<=~.`,
+Check whether touching counts as overlapping. Some problems say 1-3 and 3-5 overlap and some say they don't, and that decides whether you write ~<~ or ~<=~.`,
   code: [
     { t: "Merge overlapping intervals", c: String.raw`def merge(times):
     times = sorted(times)
@@ -274,7 +274,7 @@ print(merge([[8, 10], [1, 3], [2, 6], [15, 18]]))` },
 
 print(rooms_needed([(0, 30), (5, 10), (15, 20), (10, 16)]))` },
   ],
-  spot: ["Pairs of start and end.", "**Overlap**, **merge**, **conflict**, how many at the same time."],
+  spot: ["Pairs of start and end.", "Overlap, merge, conflict, how many at the same time."],
   cost: "O(n log n) for sorting, then one O(n) pass.",
   traps: ["When merging, use ~max~ of both ends. The new interval may sit entirely inside the old one.", "Sort by start to merge. Sort by end to pick the most."],
   quiz: [
@@ -302,15 +302,15 @@ print(rooms_needed([(0, 30), (5, 10), (15, 20), (10, 16)]))` },
 
 lesson({ id: "bits", stage: 6, title: "Bit manipulation",
   about: "AND, OR, XOR and shifts, and the problems that use them.", mins: 25, viz: "xor",
-  body: `Computers store 13 as ~1101~: one 8, one 4, no 2, one 1. Working directly on these switches gives a few short and surprising solutions.
-- ~a & b~ is 1 only where **both** are 1
-- ~a | b~ is 1 where **either** is 1
-- ~a ^ b~ (XOR) is 1 where they **differ**
-- ~a << 1~ doubles, ~a >> 1~ halves and rounds down
+  body: `A computer stores 13 as ~1101~, which is one 8, one 4, no 2 and one 1. You can work on those bits directly, and a few problems have a very short solution if you do.
+- ~a & b~ is 1 only where both bits are 1
+- ~a | b~ is 1 where at least one of them is 1
+- ~a ^ b~, called XOR, is 1 where they're different
+- ~a << 1~ doubles a number, and ~a >> 1~ halves it and rounds down
 
-XOR is the useful one. A number XOR itself is 0, and a number XOR 0 is itself. Order doesn't matter. So if everything appears twice except one number, XOR them all: the pairs cancel and the single one remains.
+You'll use XOR the most. A number XOR itself is 0, a number XOR 0 doesn't change, and the order doesn't matter. So if every number in a list appears twice except one, you can XOR them all together. The pairs cancel out and you're left with the single one.
 
-Two more tricks to remember. ~n & 1~ tells you whether n is odd. ~n & (n - 1)~ removes the lowest 1, so you can count the ones, or check that a positive number is a power of two.`,
+There are two more tricks that are good to know. ~n & 1~ tells you whether n is odd. ~n & (n - 1)~ removes the lowest 1 from n, so you can use it to count the 1s or to check whether a positive number is a power of two.`,
   code: [
     { t: "Look at the bits", c: String.raw`a, b = 13, 11
 print(f"{a:04b}  a")
@@ -361,18 +361,18 @@ print(power_of_two(64), power_of_two(48))` },
 
 lesson({ id: "whats-next", stage: 6, title: "Mixed practice and next steps",
   about: "Mixed problems with no topic given, and how to keep practising.", mins: 30,
-  body: `The problems below are mixed on purpose. Try to name the pattern before you write any code. The Cheat sheet page helps.
+  body: `The problems below are mixed up on purpose, and nothing tells you which topic they're from. Before you write any code, try to say which pattern you'd use. You can look at the Cheat sheet page if you need to.
 
-One way to plan a week:
+If you want a weekly plan, this one is realistic:
 - 4 days of new problems, one or two a day, mostly Medium
-- 2 days redoing problems you found hard
+- 2 days going back to problems you found hard
 - 1 day off
 
-Once this feels comfortable, practise like it's an interview. Set a timer for 35 minutes, talk out loud, and use no autocomplete. Say the slow solution first, then its cost, then how to improve it.
+When that starts to feel comfortable, practise the way an interview works. Set a timer for 35 minutes, turn off autocomplete and explain what you're doing out loud. Give the slow solution first and say what it costs, and then improve it.
 
-LeetCode runs free contests every weekend, which are good practice for speed. Solving one problem in your first few is normal.
+LeetCode also has free contests every weekend, and they're good practice for working fast. If you only solve one problem in your first few, that's normal.
 
-For a longer list of problems, see Grind 75 or the NeetCode roadmap on the Links page. Pick one and finish it.`,
+If you want a longer list of problems, try Grind 75 or the NeetCode roadmap, both on the Links page. Pick one of them and finish it.`,
   code: [
     { t: "Combine two tools: a dictionary and a list", c: String.raw`import random
 
@@ -412,7 +412,7 @@ print(b.pick() in ("b", "c"))` },
     { q: "Shortest path, every step costs the same:", o: ["DFS", "BFS", "Dijkstra"], a: 1, w: "Equal costs means BFS." },
     { q: "Longest substring with at most two different letters:", o: ["Sliding window", "Heap", "Binary search"], a: 0, w: "Longest plus substring plus a rule: window." },
     { q: "All ways to place brackets correctly:", o: ["Greedy", "Backtracking", "Two pointers"], a: 1, w: "Generate all: choose, explore, undo." }],
-  ex: { p: "No hints in the title this time. Write ~busiest_hour(visits, window)~. ~visits~ is an unsorted list of times in minutes. Return the largest number of visits that fit in any stretch where the last visit is **less than** ~window~ minutes after the first. The list may be long.",
+  ex: { p: "No hints in the title this time. Write ~busiest_hour(visits, window)~. ~visits~ is an unsorted list of times in minutes. Return the largest number of visits that fit in any stretch where the last visit is *less than* ~window~ minutes after the first. The list may be long.",
     starter: String.raw`def busiest_hour(visits, window):
     # which pattern is this?
     pass`,

@@ -1,14 +1,12 @@
 lesson({ id: "sorting", stage: 2, title: "Sorting",
   about: "How merge sort works, and sorting by any rule with Python's key.", mins: 30, viz: "sort",
-  body: `In real code you'll call ~sorted(nums)~ or ~nums.sort()~, which take O(n log n). You should still understand how sorting works, because its ideas return everywhere.
+  body: `In real code you'll call ~sorted(nums)~ or ~nums.sort()~, which take O(n log n). It's still worth knowing what happens inside, because other algorithms borrow the same ideas.
 
-**Insertion sort** is how you sort cards in your hand. Take the next card and slide it left until it fits. It's easy, but O(n²).
+*Insertion sort* is how most people sort a hand of cards. You take the next card and slide it left until it's in the right place. It's easy to write but takes O(n²).
 
-**Merge sort** splits the list in half, sorts each half, and merges the two sorted halves by repeatedly taking the smaller front item. Halving gives log n levels, and each level costs n. That's O(n log n).
+*Merge sort* cuts the list in half, sorts each half, and then merges them by taking the smaller front item each time. You can halve a list about log n times, and merging costs n at each level, so the total is O(n log n). You can switch between the two sorts in the figure.
 
-You can switch between the two in the figure.
-
-What you'll use most is sorting by a key: ~sorted(items, key=...)~. The key function says what to compare. To sort by two things, return a tuple. Put a minus sign on a number to reverse its order.`,
+In problems you'll mostly sort by a key, with ~sorted(items, key=...)~. The key is a function that says what to compare. If you want to sort by two things, return a tuple, and put a minus sign in front of a number to sort it from high to low.`,
   code: [
     { t: "Sort by a rule", c: String.raw`players = [("Asha", 50), ("Ben", 72), ("Chen", 50)]
 
@@ -43,7 +41,7 @@ print(merge_sort([5, 2, 9, 1, 6]))` },
   traps: ["~nums.sort()~ returns ~None~. Don't write ~nums = nums.sort()~.", "If the problem asks for original indexes, sort pairs such as ~(value, index)~."],
   quiz: [
     { q: "How do you sort by score high to low, with ties in name order?", o: ["~key=lambda p: (p.score, p.name)~", "~key=lambda p: (-p.score, p.name)~", "~reverse=True~"], a: 1, w: "The minus sign flips only the score. ~reverse=True~ would flip the names too." }],
-  ex: { p: "Write ~merge(a, b)~. Both lists are already sorted. Return one sorted list **without** calling sort.",
+  ex: { p: "Write ~merge(a, b)~. Both lists are already sorted. Return one sorted list *without* calling sort.",
     starter: String.raw`def merge(a, b):
     out = []
     i = j = 0
@@ -66,15 +64,15 @@ print(merge_sort([5, 2, 9, 1, 6]))` },
 
 lesson({ id: "two-pointers", stage: 2, title: "Two pointers",
   about: "Moving two indexes through a list to avoid a nested loop.", mins: 30, viz: "twoptr",
-  body: `Say a **sorted** list must contain two numbers adding to 14. Put one finger on the smallest number and one on the largest.
+  body: `Say you have a sorted list and you need two numbers that add up to 14. Put one finger on the smallest number and one on the largest.
 
-If the sum is too small, the left finger must move right, because it's the only way to get bigger. If the sum is too big, the right finger must move left. Each move rules out one number for good, so fewer than n moves are needed. O(n²) becomes O(n), with no extra memory.
+If the sum is too small, you have to move the left finger to the right, since that's the only way to make it bigger. If the sum is too big, you move the right finger to the left. Every move rules out one number for good, so you're done in fewer than n moves. The two nested loops you'd write otherwise take O(n²).
 
-There are two shapes:
-- From both ends: pairs in sorted data, palindromes, the widest container
-- Same direction: a fast pointer reads and a slow pointer writes, for removing or moving items in place
+There are two ways to set it up:
+- Starting at both ends and moving in works for pairs in sorted data, palindromes and the widest container
+- Starting at the same end works for removing or moving items in place, with a fast pointer that reads and a slow one that writes
 
-Before you move a pointer, check what that move rules out. If it doesn't rule anything out, two pointers won't work for that problem.`,
+Before you move a pointer, ask yourself what that move rules out. If you can't answer, two pointers probably won't work for the problem.`,
   code: [
     { t: "Close in from both ends", c: String.raw`def pair_sorted(nums, target):
     left, right = 0, len(nums) - 1
@@ -104,7 +102,7 @@ print(move_zeros([0, 6, 0, 2, 9]))` },
   traps: ["Use ~left < right~, not ~<=~, when the pair must be two different items.", "Closing in from both ends for a pair sum needs sorted data."],
   quiz: [
     { q: "Sorted list, the sum is too large. Which pointer moves?", o: ["Left, to the right", "Right, to the left", "Both"], a: 1, w: "Only moving the right pointer left can lower the sum." }],
-  ex: { p: "Write ~is_mirror(s)~. It returns True if the text reads the same both ways, **ignoring spaces**. Use two pointers, not reversing.",
+  ex: { p: "Write ~is_mirror(s)~. It returns True if the text reads the same both ways, *ignoring spaces*. Use two pointers, not reversing.",
     starter: String.raw`def is_mirror(s):
     left, right = 0, len(s) - 1
     while left < right:
@@ -131,15 +129,15 @@ print(move_zeros([0, 6, 0, 2, 9]))` },
 
 lesson({ id: "sliding-window", stage: 2, title: "Sliding window",
   about: "Finding the longest or shortest part of a list or string that follows a rule.", mins: 35, viz: "window",
-  body: `You want the longest stretch of a string without repeated letters. Checking every stretch is slow, because neighbouring stretches share almost all their letters.
+  body: `You want the longest part of a string that has no repeated letters. You could check every possible part, but that's slow, and parts next to each other share almost all of their letters anyway.
 
-So keep one **window** from ~left~ to ~right~. Move ~right~ one step to let a new item in. If the window now breaks the rule, move ~left~ forward until it's valid again. Record the best size as you go.
+So you keep one *window*, from ~left~ to ~right~. Move ~right~ forward one step to let in a new letter. If that breaks the rule, move ~left~ forward until the window is fine again, and keep track of the longest one you've had.
 
-Each item enters once and leaves at most once. That makes at most 2n moves, so it's O(n) even though there's a loop inside a loop.
+It looks like O(n²) because there's a loop inside a loop, but each letter comes in once and goes out at most once. That's 2n moves at the very most, so it's O(n).
 
-There are two kinds:
-- Fixed size k: add the new item, remove the one that fell off
-- Changing size: grow, then shrink while the rule is broken (longest), or shrink while the rule still holds (shortest)`,
+Windows come in two kinds:
+- With a fixed size k, you add the new item and remove the one that fell off the other end
+- With a changing size, you let it grow and then shrink it. For the longest one, shrink while the rule is broken. For the shortest one, shrink while the rule still holds`,
   code: [
     { t: "Longest stretch with no repeats", c: String.raw`def longest_no_repeat(s):
     inside = set()
@@ -164,7 +162,7 @@ print(longest_no_repeat("abcacdb"))` },
 
 print(max_sum([2, 1, 5, 1, 3, 2], 3))` },
   ],
-  spot: ["The words **longest**, **shortest** or **contiguous** with **substring** or **subarray**.", "Adding an item can only push the rule one way, so shrinking always repairs it."],
+  spot: ["The words longest, shortest or contiguous with substring or subarray.", "Adding an item can only push the rule one way, so shrinking always repairs it."],
   cost: "O(n) time. Memory is whatever the window tracks.",
   traps: ["Window length is ~right - left + 1~.", "For sums with negative numbers the window idea breaks. Use prefix sums and a hash map."],
   quiz: [
@@ -195,13 +193,11 @@ print(max_sum([2, 1, 5, 1, 3, 2], 3))` },
 
 lesson({ id: "binary-search", stage: 2, title: "Binary search",
   about: "Finding a value in a sorted list by halving the search range.", mins: 30, viz: "bsearch",
-  body: `When data is **sorted**, one look at the middle tells you which half can't contain the answer. Drop that half and repeat. A million items need about 20 looks.
+  body: `If a list is sorted, looking at the middle item tells you which half can't have what you're looking for. You drop that half and do the same with the rest. A million items take about 20 looks.
 
-Keep two borders, ~lo~ and ~hi~, with this promise: **if the target exists, it's between them**. Every line of the loop must keep that promise.
+Keep two borders, ~lo~ and ~hi~, and make sure that if the target is in the list, it's always somewhere between them. After you've checked ~mid~, move past it with ~mid + 1~ or ~mid - 1~. If you leave ~mid~ inside the range, the loop might never end.
 
-After checking ~mid~, move past it with ~mid + 1~ or ~mid - 1~. If you leave it inside, the loop may never end.
-
-The second form is even more useful. It finds the **first position where something becomes true**, such as the first number that's at least 7. Python's ~bisect_left~ does exactly this.`,
+The second example finds the first position where something becomes true, like the first number that's at least 7. You'll use this version more often than the first one. Python has it built in as ~bisect_left~.`,
   code: [
     { t: "Find a value", c: String.raw`def search(nums, target):
     lo, hi = 0, len(nums) - 1
@@ -265,14 +261,14 @@ def count_target(nums, target):
 
 lesson({ id: "search-answer", stage: 2, title: "Search on the answer",
   about: "Using binary search to find the smallest or largest value that works.", mins: 30, viz: "koko",
-  body: `Sometimes nothing in the input is sorted, but the **possible answers** are.
+  body: `Sometimes the input isn't sorted, but the possible answers are.
 
-A printer has jobs of 3, 6, 7 and 11 pages and must finish within 8 hours. It does one job per hour slot, so a job that finishes early still uses the whole hour. What's the slowest speed, in pages per hour, that works?
+Suppose a printer has jobs of 3, 6, 7 and 11 pages and has to finish them in 8 hours. It only works on one job per hour, so if a job finishes early, the rest of that hour is wasted. You want the slowest speed, in pages per hour, that still gets everything done.
 
-Speed 1 is too slow. Speed 11 surely works. If a speed works, every faster speed works too. So the answers look like: no, no, no, **yes**, yes, yes. Binary search finds the first yes.
+A speed of 1 is too slow, and 11 is definitely fast enough. If some speed works, then every faster speed works too. So if you wrote the answer next to each speed you'd get no, no, no, yes, yes, yes, and binary search can find the first yes.
 
-The recipe:
-- Find the smallest and largest possible answer
+To solve a problem like this:
+- Work out the smallest and the largest possible answer
 - Write ~works(guess)~, which is usually a simple loop
 - Binary search for the first guess that works`,
   code: [
@@ -294,7 +290,7 @@ The recipe:
 
 print(slowest_speed([3, 6, 7, 11], 8))` },
   ],
-  spot: ["**Minimise the maximum**, **maximise the minimum**, or **smallest value such that**.", "Checking one answer is easy. Finding it directly is hard."],
+  spot: ["Minimise the maximum, maximise the minimum, or smallest value such that.", "Checking one answer is easy. Finding it directly is hard."],
   cost: "O(n × log(range of answers)).",
   traps: ["Make sure ~hi~ really works, or the loop may return a wrong answer.", "Round up without decimals: ~(a + b - 1) // b~."],
   quiz: [

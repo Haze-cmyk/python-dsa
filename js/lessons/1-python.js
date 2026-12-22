@@ -1,14 +1,14 @@
 lesson({ id: "py-values", stage: 0, title: "Values and variables",
   about: "Numbers, text, true and false, and how to store them in variables.", mins: 15,
-  body: `When you write ~age = 17~, Python creates the value ~17~ and sticks the name ~age~ on it. Later you can move that name to a different value. That's all that happens. Linked lists, later on, work the same way.
+  body: `When you write ~age = 17~, Python makes the value ~17~ and gives it the name ~age~. Later you can put that name on a different value, and the old value doesn't change. It's worth remembering, because linked lists work on the same idea.
 
-You need four types to begin:
-- ~int~ is a whole number, like ~42~
-- ~float~ has a decimal point, like ~3.5~
-- ~str~ is text in quotes, like ~"hello"~
-- ~bool~ is either ~True~ or ~False~
+To begin with you need four types:
+- ~int~, a whole number like ~42~
+- ~float~, a number with a decimal point like ~3.5~
+- ~str~, text in quotes like ~"hello"~
+- ~bool~, which is either ~True~ or ~False~
 
-Two operators appear constantly in DSA. ~//~ divides and throws away the remainder, so ~17 // 5~ is ~3~. ~%~ gives only the remainder, so ~17 % 5~ is ~2~. Together they let you take a number apart digit by digit.`,
+You'll use two operators all the time in DSA. ~//~ divides and drops the remainder, so ~17 // 5~ is ~3~. ~%~ gives you just the remainder, so ~17 % 5~ is ~2~. With the two together you can take a number apart one digit at a time, which is what the end of the first example does.`,
   code: [
     { t: "Names, values and the two division tricks", c: String.raw`apples = 17
 friends = 5
@@ -49,13 +49,13 @@ print(int("12") + 1)                    # text to number` },
 
 lesson({ id: "py-decisions", stage: 0, title: "Decisions and loops",
   about: "Using if, for and while to choose what runs and how often.", mins: 20,
-  body: `~if~ runs code only when a condition is true. ~elif~ and ~else~ handle the other cases. Python uses **indentation** to know what belongs inside, so the four spaces are part of the meaning.
+  body: `~if~ runs some code only when a condition is true, and ~elif~ and ~else~ deal with the other cases. Python looks at the indentation to decide which lines belong inside the ~if~, so those four spaces aren't just for looks.
 
-Use ~for~ when you know what you're walking over. ~range(5)~ gives 0, 1, 2, 3, 4. It starts at 0 and stops **before** 5.
+Use ~for~ when you already know what you're going through. ~range(5)~ gives you 0, 1, 2, 3 and 4, because it starts at 0 and stops before it gets to 5.
 
-Use ~while~ when you want to repeat until something changes. Every ~while~ loop needs a line that moves it closer to stopping.
+Use ~while~ when you want to keep going until something changes. Make sure some line inside the loop moves it closer to stopping, or it will run forever.
 
-Press **Step through** under the example. Watch the highlighted line jump back to the top of the loop, and watch the variables change.`,
+Press Step through under the first example and watch the highlighted line jump back to the top of the loop while the variables change.`,
   code: [
     { t: "Add up the digits of a number", c: String.raw`number = 472
 total = 0
@@ -98,13 +98,13 @@ print("digit sum:", total)` },
 
 lesson({ id: "py-lists", stage: 0, title: "Lists and strings",
   about: "Storing many values in order, and reading them by index or slice.", mins: 25,
-  body: `Most DSA problems hand you a list. Get comfortable reaching into it: ~nums[0]~ is the first item, ~nums[-1]~ is the last, and ~len(nums)~ is how many there are. So the last valid index is ~len(nums) - 1~.
+  body: `Most DSA problems give you a list, so it helps to be quick at getting things out of one. ~nums[0]~ is the first item, ~nums[-1]~ is the last, and ~len(nums)~ is how many there are. Since counting starts at 0, the last index is ~len(nums) - 1~.
 
-A **slice** copies a part: ~nums[1:4]~ takes indexes 1, 2, 3. As with ~range~, the end is left out.
+A *slice* copies part of a list. ~nums[1:4]~ copies the items at indexes 1, 2 and 3, and leaves out the end just like ~range~ does.
 
-Strings work the same way for reading, ~word[0]~ and ~word[1:3]~, but a string can **never be changed in place**. To build text piece by piece, collect the pieces in a list and finish with ~"".join(pieces)~.
+You can read strings the same way, with ~word[0]~ or ~word[1:3]~, but you can't change a string once it exists. If you need to build text bit by bit, collect the pieces in a list and join them at the end with ~"".join(pieces)~.
 
-There are three ways to walk a list. Use ~for x in nums~ when you need values, ~for i in range(len(nums))~ when you need positions, and ~for i, x in enumerate(nums)~ when you need both.`,
+To go through a list, write ~for x in nums~ if you only need the values and ~for i in range(len(nums))~ if you need the positions. When you need both, use ~for i, x in enumerate(nums)~.`,
   code: [
     { t: "Reach in, change, walk", c: String.raw`nums = [4, 8, 15, 16]
 
@@ -155,13 +155,13 @@ print("hello"[::-1])                 # reversed copy` },
 
 lesson({ id: "py-functions", stage: 0, title: "Functions",
   about: "Writing code once and calling it with different inputs.", mins: 20,
-  body: `Every LeetCode answer is a function. You receive inputs as **parameters** and hand back the result with ~return~.
+  body: `Every answer you write on LeetCode is a function. The inputs come in as *parameters*, and you give the result back with ~return~.
 
-~return~ and ~print~ are different. ~print~ only shows something on screen. ~return~ gives the value back to whoever called the function. LeetCode checks what you **return**, so a function that only prints fails every test.
+Beginners often mix up ~return~ and ~print~. ~print~ shows something on the screen and nothing else, while ~return~ hands the value back to whoever called the function. LeetCode only looks at what you return, so a function that just prints will fail every test.
 
-~return~ also ends the function at once. That's useful: the moment you know the answer, return it.
+~return~ also ends the function straight away, even in the middle of a loop. Once you know the answer you can return it and skip the rest of the work.
 
-Variables made inside a function live only inside that call. Each call gets its own fresh set. Remember this, because recursion depends on it.`,
+Variables you make inside a function belong to that one call, and the next call starts with its own new ones. Keep this in mind for later, because recursion wouldn't work without it.`,
   code: [
     { t: "Return as soon as you know", c: String.raw`def first_negative(nums):
     for x in nums:
@@ -188,7 +188,7 @@ print(biggest, average)` },
   traps: ["A function with no ~return~ gives back ~None~.", "Putting ~return~ inside the loop by mistake ends it after one round. Check the indentation.", "Never write ~def f(x, seen=[])~. That one list is shared by all calls. Use ~seen=None~."],
   quiz: [
     { q: "A function prints 5 but has no ~return~. What does ~x = f()~ store?", o: ["5", "None", "It crashes"], a: 1, w: "Printing isn't returning. Without ~return~ you get ~None~." }],
-  ex: { p: "Write ~second_largest(nums)~. It returns the second largest **different** value, or ~None~ if there isn't one. For [5, 9, 9, 2] the answer is 5.",
+  ex: { p: "Write ~second_largest(nums)~. It returns the second largest *different* value, or ~None~ if there isn't one. For [5, 9, 9, 2] the answer is 5.",
     starter: String.raw`def second_largest(nums):
     best = None
     second = None
@@ -211,13 +211,13 @@ print(biggest, average)` },
 
 lesson({ id: "py-dicts", stage: 0, title: "Dictionaries and sets",
   about: "Looking values up by key, and counting things.", mins: 25,
-  body: `A list finds things by position. A **dictionary** finds things by **key**: ~ages["Asha"]~. It gets there almost instantly, whether it holds ten keys or ten million. A lot of problems get much easier because of that.
+  body: `In a list you find things by their position. In a *dictionary* you find them by a key, like ~ages["Asha"]~, and it takes about the same time whether there are ten keys or ten million. Many problems that look hard get a lot easier once you use one.
 
-A **set** is like a dictionary with only keys. Use it to answer "have I seen this before?" and to remove duplicates.
+A *set* is like a dictionary that only has keys. It's good for removing duplicates and for checking whether you've seen something before.
 
-A **tuple** like ~(2, 5)~ is a list that can't change. Because it never changes, it can be a dictionary key or live in a set. A list can't. You'll use tuples for grid positions such as ~(row, col)~.
+A *tuple* like ~(2, 5)~ is a list that can't be changed. That's why you can use it as a dictionary key or put it in a set, which you can't do with a list. We'll mostly use tuples for grid positions like ~(row, col)~.
 
-The counting loop below comes up all the time, so learn it well.`,
+The counting loop in the first example comes up in a lot of problems, so practise it until you can write it without looking.`,
   code: [
     { t: "Count things", c: String.raw`word = "banana"
 count = {}
@@ -251,13 +251,13 @@ print(grid[(2, 3)])` },
   quiz: [
     { q: "Which one can be a dictionary key?", o: ["[1, 2]", "(1, 2)", "{1, 2}"], a: 1, w: "Keys must never change, so a tuple works. Lists and sets can change." },
     { q: "You need to check membership a million times. Use a:", o: ["list", "set", "string"], a: 1, w: "Set lookup takes about the same time at any size." }],
-  ex: { p: "Write ~most_common(words)~. It returns the word that appears most often. If two are tied, return the one that appears **first** in the list.",
+  ex: { p: "Write ~most_common(words)~. It returns the word that appears most often. If two are tied, return the one that appears *first* in the list.",
     starter: String.raw`def most_common(words):
     count = {}
     # 1. count every word
     # 2. find the word with the highest count
     return None`,
-    hint: "Do two passes. After counting, loop over ~words~ in order and replace the best only when a count is **strictly** larger.",
+    hint: "Do two passes. After counting, loop over ~words~ in order and replace the best only when a count is *strictly* larger.",
     tests: [["most_common(['a', 'b', 'a'])", "'a'"], ["most_common(['x', 'y', 'y', 'x'])", "'x'"], ["most_common(['solo'])", "'solo'"]],
     sol: String.raw`def most_common(words):
     count = {}
@@ -272,13 +272,13 @@ print(grid[(2, 3)])` },
 
 lesson({ id: "py-classes", stage: 0, title: "Classes and references",
   about: "Making your own objects, and what happens when two names point to the same one.", mins: 25,
-  body: `You only need three things about classes for DSA.
+  body: `For DSA you only need a small part of what classes can do.
 
-First, ~__init__~ runs when an object is created, and ~self~ means "this particular object". ~self.count = 0~ stores a value on it.
+~__init__~ is the function that runs when you create an object, and ~self~ is the object being created. Writing ~self.count = 0~ stores a value on that object.
 
-Second, functions inside a class are **methods**. You call them with a dot, ~box.add(3)~, and Python passes the object in as ~self~.
+A function inside a class is called a *method*. You call it with a dot, as in ~box.add(3)~, and Python passes the object in as ~self~ for you.
 
-Third, an object can hold a reference to **another object**. That's all a linked list, a tree or a graph is: objects pointing at objects. In the second example, follow ~a.next.next.name~ slowly from left to right.`,
+An object can also hold a reference to another object. Linked lists, trees and graphs are all made this way, out of objects that point to other objects. In the second example, try following ~a.next.next.name~ from left to right and guess the name before you run it.`,
   code: [
     { t: "An object with its own data", c: String.raw`class Tally:
     def __init__(self):
