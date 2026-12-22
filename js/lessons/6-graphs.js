@@ -1,15 +1,14 @@
 lesson({ id: "backtracking", stage: 5, title: "Backtracking", mins: 40, viz: "subsets",
-  hook: "Try a door. If it leads nowhere, step back and try the next one.",
   body: `Some problems really do need every possibility: all subsets, all orders, every way to fill a board. **Backtracking** explores them one choice at a time and undoes each choice before trying the next.
 
 It's always the same three lines:
-- **Choose**: add an option to the current path
-- **Explore**: call yourself to make the next choice
-- **Undo**: remove the option, so the path is clean again
+- Choose: add an option to the current path
+- Explore: call yourself to make the next choice
+- Undo: remove the option, so the path is clean again
 
 Picture a tree where each level is one decision and each path from the top is one candidate. You walk that tree depth first.
 
-It's slow by nature: 2ⁿ subsets, n! orders. The skill is **pruning**, which means leaving a branch the moment it can't succeed. If numbers are positive and the sum is already too big, don't go deeper.`,
+This is slow: 2ⁿ subsets, n! orders. What helps is **pruning**, which means leaving a branch the moment it can't succeed. If numbers are positive and the sum is already too big, don't go deeper.`,
   code: [
     { t: "All subsets", c: String.raw`def subsets(nums):
     out = []
@@ -84,14 +83,13 @@ print(combos([2, 3, 5], 8))` },
   lc: [[78, "The first example above."], [77, "Pass a start index to avoid repeats."], [46, "Track which items are used."], [39, "The second example above."], [22, "Prune when closing outnumbers opening."], [17, "One level per digit."], [79, "Mark a cell, explore, unmark it."], [51, "Sets for columns and diagonals."]] });
 
 lesson({ id: "graph-dfs", stage: 5, title: "Graphs: explore and count", mins: 40, viz: "islands",
-  hook: "A graph is just things and the connections between them.",
   body: `Cities and roads, people and friendships, web pages and links: all are **graphs**. The things are **nodes** and the connections are **edges**. Edges may have a direction, like following someone, or not, like friendship.
 
 Problems usually give you a list of edges. Turn it into an **adjacency list**, a dictionary from each node to its neighbours. That's nearly always your first step.
 
 Then explore. **DFS** goes as far as it can, then returns. Unlike trees, graphs can have loops, so you must keep a ~visited~ set, or you'll walk in circles forever.
 
-A **grid** is a graph in disguise. Each cell is a node, and its neighbours are up, down, left and right.
+A **grid** is also a graph. Each cell is a node, and its neighbours are up, down, left and right.
 
 To count separate groups, loop over all nodes. Each time you meet an unvisited one, you've found a new group, so explore all of it before you go on.`,
   code: [
@@ -176,14 +174,13 @@ print(islands([[1, 1, 0], [0, 0, 0], [1, 0, 1]]))` },
   lc: [[1971, "Build the graph and explore from the source."], [733, "Your first grid DFS."], [200, "The second example above."], [695, "The exercise you just did."], [547, "The input is a table, not an edge list."], [133, "Dictionary from old node to new node."], [417, "Start from the oceans and go uphill."]] });
 
 lesson({ id: "graph-bfs", stage: 5, title: "Shortest path with BFS", mins: 35, viz: "bfsgrid",
-  hook: "Drop a stone in water: the ripple reaches near things first.",
   body: `When every step costs the same, **BFS finds the shortest path**. It visits everything 1 step away, then everything 2 steps away, and so on. So the first time it reaches the goal, no shorter way exists.
 
 DFS can't promise this. It may find a long winding path first.
 
 The code is the queue pattern you know from trees, plus a ~visited~ set. Store the distance with each position, or process the queue one level at a time.
 
-**Many starting points?** Put them all in the queue at the beginning. The ripples spread together, and each cell gets its distance to the **nearest** start. This is called multi-source BFS.
+Many starting points? Put them all in the queue at the beginning. The ripples spread together, and each cell gets its distance to the **nearest** start. This is called multi-source BFS.
 
 The graph is often hidden. In a puzzle, each arrangement is a node and each legal move is an edge. "Fewest moves" then means BFS.`,
   code: [
@@ -244,7 +241,6 @@ def fewest_ops(start, goal):
   lc: [[1091, "The maze example, with 8 directions."], [994, "All rotten oranges start in the queue."], [542, "Start from every zero at once."], [752, "Each lock position is a node."], [127, "Words are nodes, one letter apart."]] });
 
 lesson({ id: "topological-sort", stage: 5, title: "Topological sort", mins: 30, viz: "topo",
-  hook: "Socks before shoes: put tasks in an order that respects every rule.",
   body: `Some tasks must come before others. Which order works? And is there one at all?
 
 Draw an arrow from each task to the tasks that depend on it. Count the arrows coming **in** to each node. That number is its **in-degree**: how many things it's still waiting for.
@@ -323,7 +319,6 @@ print(order(["a", "b"], [("a", "b"), ("b", "a")]))` },
   lc: [[1557, "Which nodes have in-degree 0?"], [207, "Can you finish every task?"], [210, "The example above. Watch the direction."], [2115, "Recipes wait for ingredients."], [802, "Reverse the arrows."]] });
 
 lesson({ id: "union-find", stage: 5, title: "Union find", mins: 30, viz: "dsu",
-  hook: "Two clubs merge by letting one president report to the other.",
   body: `Connections arrive one at a time, and you keep being asked: "Are these two in the same group?" Running DFS after each new connection is too slow.
 
 **Union find** gives every group a leader. Each item points to a parent, and following the pointers up leads to the **leader**.
@@ -334,7 +329,7 @@ Two items are in the same group exactly when they have the same leader.
 
 Two small tricks make it almost O(1). **Path compression**: during ~find~, point items closer to the leader. **Union by size**: hang the smaller group under the larger one.
 
-There's a bonus. If ~union(a, b)~ finds that both already have the same leader, this edge closes a **loop**.`,
+Also, if ~union(a, b)~ finds that both already have the same leader, this edge closes a **loop**.`,
   code: [
     { t: "The whole thing in a few lines", c: String.raw`class Groups:
     def __init__(self, n):
@@ -403,7 +398,6 @@ print(g.find(0) == g.find(2), g.find(0) == g.find(4))` },
   lc: [[990, "Union the equals first, then check the rest."], [684, "The edge whose ends already share a leader."], [1319, "Count spare cables and groups."], [721, "Emails are the items."], [1584, "Sort edges by cost, then union."]] });
 
 lesson({ id: "dijkstra", stage: 5, title: "Dijkstra's algorithm", mins: 35, viz: "dijkstra",
-  hook: "BFS for roads that take different amounts of time.",
   body: `When edges have different costs, fewest edges isn't the same as cheapest. A detour over three quick roads can beat one slow road.
 
 **Dijkstra's algorithm** is BFS with the queue replaced by a **heap**. Always continue from the place you can reach most cheaply so far.

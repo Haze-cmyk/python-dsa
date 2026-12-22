@@ -1,14 +1,13 @@
 lesson({ id: "leetcode-start", stage: 1, title: "How LeetCode works", mins: 20,
-  hook: "Learn the exam room before you sit the exam.",
   body: `Open any problem and you'll see a description on the left and a code editor on the right. Choose **Python3** in the language menu. You'll need a free account to submit.
 
 The editor already contains ~class Solution~ with one method. Write your code inside that method and don't change its name. You can ignore hints like ~List[int]~. They only describe the types.
 
 **Run** tries your code on the sample cases. **Submit** tries it on hidden ones. These are the replies you'll see:
-- **Accepted**: it passed everything
-- **Wrong Answer**: it shows an input that failed, so trace that input by hand
-- **Time Limit Exceeded**: your idea may be right but too slow. The next lesson is about this
-- **Runtime Error**: it crashed, often from an index out of range or from ~None~
+- Accepted: it passed everything
+- Wrong Answer: it shows an input that failed, so trace that input by hand
+- Time Limit Exceeded: your idea may be right but too slow. The next lesson is about this
+- Runtime Error: it crashed, often from an index out of range or from ~None~
 
 Use the same five steps every time:
 - Say the problem in your own words
@@ -17,7 +16,7 @@ Use the same five steps every time:
 - Ask what work is being repeated, and remove it
 - Test the edge cases: empty, one item, all the same, negatives
 
-**When you're stuck:** try for about 25 minutes, then read a solution. Close it, wait, and write it again from memory. Tick **Revisit** here and solve it again in a few days. Reading a solution isn't cheating, but skipping the rewrite wastes it.`,
+If you're still stuck after about 25 minutes, read a solution. Then close it and write it again yourself later that day. Press Revisit on the problem here so you remember to redo it in a few days.`,
   code: [
     { t: "What LeetCode does with your code", c: String.raw`class Solution:
     def largestGap(self, nums):          # they give you this line
@@ -51,20 +50,19 @@ print(Solution().largestGap([7]) == 0)` },
   lc: [[1480, "Carry a running total."], [1920, "The formula is in the statement."], [1365, "Write the slow version first."], [2942, "Use enumerate and in."]] });
 
 lesson({ id: "big-o", stage: 1, title: "Big O: measuring speed", mins: 25, viz: "bigo",
-  hook: "Don't ask how many seconds. Ask how the work grows.",
   body: `If the input becomes ten times bigger, what happens to your code? Big O answers that with a formula in ~n~, the size of the input.
-- **O(1)**: same work at any size. Looking up ~nums[3]~ or a dictionary key
-- **O(log n)**: halve the problem each step. A million items take about 20 steps
-- **O(n)**: look at each item once. One loop
-- **O(n log n)**: good sorting
-- **O(n²)**: every item against every other item. Two nested loops
-- **O(2ⁿ)**: every possible subset. Only works for tiny inputs
+- O(1): same work at any size. Looking up ~nums[3]~ or a dictionary key
+- O(log n): halve the problem each step. A million items take about 20 steps
+- O(n): look at each item once. One loop
+- O(n log n): good sorting
+- O(n²): every item against every other item. Two nested loops
+- O(2ⁿ): every possible subset. Only works for tiny inputs
 
 Keep the biggest term and drop constants: 3n + 10 is O(n). Steps that follow each other add up. Loops inside loops multiply.
 
 **Space** is measured the same way: how much extra memory you use, such as a dictionary with ~n~ keys.
 
-**The most useful trick here:** read the constraints to see which speed is needed. As a rough guide, n up to 20 allows O(2ⁿ), n up to 1,000 allows O(n²), and n up to 100,000 needs O(n log n) or better.`,
+The constraints in a problem tell you which speed you need. Roughly, n up to 20 allows O(2ⁿ), n up to 1,000 allows O(n²), and n up to 100,000 needs O(n log n) or better.`,
   code: [
     { t: "Count the steps yourself", c: String.raw`def one_loop(n):
     steps = 0
@@ -123,7 +121,6 @@ def big_list():
   lc: [[1295, "O(n) with a digit count per number."], [485, "One pass with a streak counter."], [268, "Try a set, then find the O(1) space trick."], [1346, "Go from O(n²) to O(n) with a set."]] });
 
 lesson({ id: "arrays", stage: 1, title: "Arrays", mins: 25, viz: "insert",
-  hook: "Fast to read anywhere, slow to insert in the middle.",
   body: `A Python list is an **array**: its slots sit side by side in memory, like houses on a street. To find house number 500 the computer goes straight to the address, so reading ~nums[i]~ is O(1).
 
 The price comes when you insert or delete in the middle. Every item after that spot has to shift over by one, which is O(n). Adding or removing at the **end** shifts nothing, so ~append~ and ~pop~ are O(1).
@@ -180,17 +177,16 @@ print(remove_zeros([4, 0, 5, 0, 0, 6]))` },
   lc: [[121, "The first example above, with prices."], [27, "Use a write position."], [66, "Walk from the end and carry."], [169, "Count first, then look up Boyer-Moore voting."], [88, "Fill from the back."], [189, "Reverse all, then reverse the two parts."]] });
 
 lesson({ id: "hash-maps", stage: 1, title: "Hash maps", mins: 30, viz: "twosum",
-  hook: "Trade a little memory for a lot of speed.",
   body: `Python's ~dict~ and ~set~ are **hash maps**. A hash function turns a key into a slot number, so Python jumps straight to the slot. Adding, finding and deleting are all O(1) on average.
 
 This removes the inner loop from a huge family of problems. Say you need two numbers that add up to 9. The slow way checks every pair. The fast way walks once, and at each number asks: "Have I already seen the partner I need?"
 
-In the visualizer, notice that nothing ever searches the list a second time. The dictionary answers right away.
+In the figure below, the list is never searched a second time.
 
 There are three common uses:
-- **Seen before?** Use a set
-- **How many?** Use a count dictionary or ~Counter~
-- **Which ones belong together?** Give each group a shared key and store lists in ~defaultdict(list)~`,
+- Seen before? Use a set
+- How many? Use a count dictionary or ~Counter~
+- Which ones belong together? Give each group a shared key and store lists in ~defaultdict(list)~`,
   code: [
     { t: "Find the partner in one pass", c: String.raw`def pair_with_sum(nums, target):
     where = {}                      # value -> its index
@@ -235,17 +231,16 @@ print(list(groups.values()))` },
         if count[ch] == 1:
             return ch
     return None` },
-  lc: [[1, "The most famous problem on the site. You just learned it."], [217, "Seen before? Use a set."], [242, "Compare two letter counts."], [383, "Count what you have, spend what you need."], [49, "The grouping example above."], [128, "Only start counting at numbers with no left neighbour."]] });
+  lc: [[1, "Same as the first example above."], [217, "Seen before? Use a set."], [242, "Compare two letter counts."], [383, "Count what you have, spend what you need."], [49, "The grouping example above."], [128, "Only start counting at numbers with no left neighbour."]] });
 
 lesson({ id: "prefix-sums", stage: 1, title: "Prefix sums", mins: 25, viz: "prefix",
-  hook: "Add everything up once, then answer any range question instantly.",
   body: `Imagine a car's odometer. To know how far you drove between Tuesday and Friday, you don't add up each day. You subtract Tuesday's reading from Friday's.
 
 A **prefix sum** array is that odometer. ~prefix[i]~ holds the sum of the first ~i~ numbers. Then the sum from index ~l~ to ~r~ is ~prefix[r + 1] - prefix[l]~: one subtraction, whatever the length.
 
 Starting with an extra ~0~ at the front means ranges that begin at index 0 aren't a special case.
 
-**The powerful version** joins this with a hash map. If the running total now is 15, and it was 10 at some earlier moment, the items in between must add up to 5. So to count stretches that sum to ~k~, count how often you've seen ~total - k~ before.`,
+You can also combine this with a hash map. If the running total now is 15, and it was 10 at some earlier moment, the items in between must add up to 5. So to count stretches that sum to ~k~, count how often you've seen ~total - k~ before.`,
   code: [
     { t: "Build once, answer many", c: String.raw`nums = [3, 1, 4, 1, 5]
 prefix = [0]

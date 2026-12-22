@@ -49,18 +49,18 @@ const MORE = {
 
 /* The Free resources page: [group, intro, [[name, url, what it's best for]]] */
 const LIBRARY = [
-  ["See it move", "For the moment when words aren't enough.", [
+  ["See it move", [
     ["VisuAlgo", "https://visualgo.net/en", "Animations for nearly every structure and algorithm, with your own input."],
     ["Python Tutor", "https://pythontutor.com/visualize.html", "Paste your own Python and watch variables and arrows change line by line."],
     ["USF visualizations", "https://www.cs.usfca.edu/~galles/visualization/BFS.html", "Simple animations for heaps, tries, trees and graphs."],
     ["Algorithm Visualizer", "https://algorithm-visualizer.org/", "Code on one side, the picture on the other."],
-    ["Red Blob Games", "https://www.redblobgames.com/pathfinding/a-star/introduction.html", "The clearest interactive explanation of pathfinding."]]],
-  ["Watch", "Pick one teacher per topic and finish the video.", [
+    ["Red Blob Games", "https://www.redblobgames.com/pathfinding/a-star/introduction.html", "Interactive article about pathfinding on maps."]]],
+  ["Watch", [
     ["Data structures and algorithms in Python", YT + "pkYVOmU3MgA", "freeCodeCamp's full beginner course."],
     ["Algorithms and data structures tutorial", YT + "8hly31xKli0", "freeCodeCamp. Slow and friendly, with no maths background needed."],
-    ["MIT 6.006 Introduction to Algorithms", "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "The real university course, with lectures and notes. For when you want the proofs."],
+    ["MIT 6.006 Introduction to Algorithms", "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/", "University course with lectures, notes and proofs."],
     ["Learn Python, full course", YT + "rfscVS0vtbw", "freeCodeCamp. Use it if the first stage here feels too quick."]]],
-  ["Read", "Good for looking things up again later.", [
+  ["Read", [
     ["Tech Interview Handbook", "https://www.techinterviewhandbook.org/algorithms/study-cheatsheet/", "Short cheat sheets per topic, with edge cases to remember."],
     ["GeeksforGeeks DSA tutorial", GG + "dsa-tutorial-learn-data-structures-and-algorithms/", "An article on almost anything you can name."],
     ["Programiz DSA", "https://www.programiz.com/dsa", "Beginner explanations with clean pictures."],
@@ -68,18 +68,18 @@ const LIBRARY = [
     ["CP-Algorithms", "https://cp-algorithms.com/graph/breadth-first-search.html", "Precise and deeper. Read it after you know the basics. Code is in C++."],
     ["Big-O cheat sheet", "https://www.bigocheatsheet.com/", "All the running times on one page."],
     ["TheAlgorithms on GitHub", "https://github.com/TheAlgorithms/Python", "Hundreds of algorithms written in plain Python."]]],
-  ["Practise", "LeetCode is the main one. These add variety.", [
+  ["Practise", [
     ["LeetCode", "https://leetcode.com/problemset/", "Every lesson here links to it. A free account is enough for this whole roadmap."],
     ["CSES Problem Set", "https://cses.fi/problemset/", "A tidy list of classic problems, all free. You read input and print output yourself."],
     ["HackerRank data structures", "https://www.hackerrank.com/domains/data-structures", "Small steps, good for the first weeks."],
     ["Exercism", "https://exercism.org/tracks/python", "Python exercises with free feedback from mentors."],
     ["Codewars", "https://www.codewars.com/", "Short puzzles, and you see other people's solutions after yours."]]],
-  ["Learn Python", "If the language itself is what slows you down.", [
+  ["Learn Python", [
     ["CS50 Python", "https://cs50.harvard.edu/python/", "Harvard's free beginner course with graded exercises."],
     ["Automate the Boring Stuff", "https://automatetheboringstuff.com/", "A free online book that starts from nothing."],
     ["Official Python tutorial", PY + "tutorial/introduction.html", "Exact and complete."],
     ["W3Schools Python", "https://www.w3schools.com/python/", "Quick look-ups with small examples."]]],
-  ["Lists and interviews", "Choose one list. Finish it before you look at another.", [
+  ["Lists and interviews", [
     ["Grind 75", "https://www.techinterviewhandbook.org/grind75/", "75 well-chosen LeetCode problems, adjustable to your weeks and hours."],
     ["NeetCode roadmap", "https://neetcode.io/roadmap", "Problems by pattern with free video solutions. The courses on the site are paid."],
     ["Striver's A2Z sheet", "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet", "A very long sheet, popular for placements in India."],

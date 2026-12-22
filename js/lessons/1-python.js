@@ -1,6 +1,5 @@
 lesson({ id: "py-values", stage: 0, title: "Values and variables", mins: 15,
-  hook: "A variable is a name tag you stick on a value.",
-  body: `When you write ~age = 17~, Python creates the value ~17~ and sticks the name ~age~ on it. Later you can move that name to a different value. Nothing else happens, and this simple picture will explain linked lists later on.
+  body: `When you write ~age = 17~, Python creates the value ~17~ and sticks the name ~age~ on it. Later you can move that name to a different value. That's all that happens. Linked lists, later on, work the same way.
 
 You need four types to begin:
 - ~int~ is a whole number, like ~42~
@@ -48,7 +47,6 @@ print(int("12") + 1)                    # text to number` },
   lc: [[2235, "Your first submission. Return the sum."], [2469, "Turn two formulas into code and return a list."], [2413, "Use % to check whether n is even."], [2769, "Read slowly. The code is one line."]] });
 
 lesson({ id: "py-decisions", stage: 0, title: "Decisions and loops", mins: 20,
-  hook: "Programs do two interesting things: choose, and repeat.",
   body: `~if~ runs code only when a condition is true. ~elif~ and ~else~ handle the other cases. Python uses **indentation** to know what belongs inside, so the four spaces are part of the meaning.
 
 Use ~for~ when you know what you're walking over. ~range(5)~ gives 0, 1, 2, 3, 4. It starts at 0 and stops **before** 5.
@@ -97,7 +95,6 @@ print("digit sum:", total)` },
   lc: [[412, "Check the 15 case before 3 and 5."], [1342, "A while loop with one if inside."], [1281, "Peel digits with % and //."], [2011, "Loop over the list and look for a + or -."]] });
 
 lesson({ id: "py-lists", stage: 0, title: "Lists and strings", mins: 25,
-  hook: "A list is a row of numbered boxes, and the numbering starts at zero.",
   body: `Most DSA problems hand you a list. Get comfortable reaching into it: ~nums[0]~ is the first item, ~nums[-1]~ is the last, and ~len(nums)~ is how many there are. So the last valid index is ~len(nums) - 1~.
 
 A **slice** copies a part: ~nums[1:4]~ takes indexes 1, 2, 3. As with ~range~, the end is left out.
@@ -154,7 +151,6 @@ print("hello"[::-1])                 # reversed copy` },
   lc: [[1929, "Lists can be joined with +."], [1470, "Append from two positions per round."], [1431, "Find the max once, then compare."], [344, "Swap the ends and walk inwards."], [58, "Try split(), or walk from the end."]] });
 
 lesson({ id: "py-functions", stage: 0, title: "Functions", mins: 20,
-  hook: "A function is a small machine: values go in, one answer comes out.",
   body: `Every LeetCode answer is a function. You receive inputs as **parameters** and hand back the result with ~return~.
 
 ~return~ and ~print~ are different. ~print~ only shows something on screen. ~return~ gives the value back to whoever called the function. LeetCode checks what you **return**, so a function that only prints fails every test.
@@ -210,14 +206,13 @@ print(biggest, average)` },
   lc: [[1672, "sum() of each row, max() of those."], [2114, "Words = spaces + 1."], [1108, "replace(), or build with a list."], [1678, "Two replace() calls do it."]] });
 
 lesson({ id: "py-dicts", stage: 0, title: "Dictionaries and sets", mins: 25,
-  hook: "A dictionary finds a value by its name, without searching.",
-  body: `A list finds things by position. A **dictionary** finds things by **key**: ~ages["Asha"]~. It gets there almost instantly, whether it holds ten keys or ten million. That one fact makes a huge number of problems easy.
+  body: `A list finds things by position. A **dictionary** finds things by **key**: ~ages["Asha"]~. It gets there almost instantly, whether it holds ten keys or ten million. A lot of problems get much easier because of that.
 
 A **set** is like a dictionary with only keys. Use it to answer "have I seen this before?" and to remove duplicates.
 
 A **tuple** like ~(2, 5)~ is a list that can't change. Because it never changes, it can be a dictionary key or live in a set. A list can't. You'll use tuples for grid positions such as ~(row, col)~.
 
-Learn the counting pattern below by heart. You'll type it more than any other.`,
+The counting loop below comes up all the time, so learn it well.`,
   code: [
     { t: "Count things", c: String.raw`word = "banana"
 count = {}
@@ -271,14 +266,13 @@ print(grid[(2, 3)])` },
   lc: [[771, "Put the jewels in a set."], [1832, "A set of letters, then its length."], [1512, "Count how many equal numbers came before."], [2006, "Look up x - k and x + k in the counts."]] });
 
 lesson({ id: "py-classes", stage: 0, title: "Classes and references", mins: 25,
-  hook: "A class is a blueprint for objects that carry their own data.",
-  body: `You don't need much of classes for DSA, just three things.
+  body: `You only need three things about classes for DSA.
 
-**One:** ~__init__~ runs when an object is created, and ~self~ means "this particular object". ~self.count = 0~ stores a value on it.
+First, ~__init__~ runs when an object is created, and ~self~ means "this particular object". ~self.count = 0~ stores a value on it.
 
-**Two:** functions inside a class are **methods**. You call them with a dot, ~box.add(3)~, and Python passes the object in as ~self~.
+Second, functions inside a class are **methods**. You call them with a dot, ~box.add(3)~, and Python passes the object in as ~self~.
 
-**Three:** an object can hold a reference to **another object**. That's all a linked list, a tree or a graph is: objects pointing at objects. In the second example, follow ~a.next.next.name~ slowly from left to right.`,
+Third, an object can hold a reference to **another object**. That's all a linked list, a tree or a graph is: objects pointing at objects. In the second example, follow ~a.next.next.name~ slowly from left to right.`,
   code: [
     { t: "An object with its own data", c: String.raw`class Tally:
     def __init__(self):
