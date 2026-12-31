@@ -34,7 +34,7 @@
     const [a, b] = count(), n = nextUp(), all = a === LESSONS.length, doing = LESSONS.filter((l) => S.doing[l.id]).length;
     const LAST = LESSONS.length; 
     main.innerHTML = `<section class="wrap intro"><h1>Build your own LLM</h1>
-      <p>In this course you build a small language model yourself, the same kind that's behind ChatGPT. You start by turning letters into numbers and end up with a complete GPT, and you can run all the code right here on the page. You need basic Python. If you don't know any yet, do the first six lessons of <a href="https://haze-cmyk.github.io/python-dsa/">First Stop DSA</a> before you start.</p>
+      <p>In this course you build a small language model yourself, the same kind that's behind ChatGPT. You start by turning letters into numbers and end up training your own GPT, and nearly all the code runs right here on the page. You need basic Python. If you don't know any yet, do the first six lessons of <a href="https://haze-cmyk.github.io/python-dsa/">First Stop DSA</a> before you start.</p>
       <p class="go"><a class="btn dark" href="#${n.id}">${all ? "Open the last lesson" : a || doing ? `Continue: ${esc(n.title)}` : "Start lesson 1"}</a></p>
       <p class="far">${meter(a, LAST, doing)} ${a} of ${LAST} lessons done, ${b} of ${ALL.length} tasks solved</p></section>
       <div class="wrap views"><h2>Lessons</h2></div>
@@ -119,6 +119,16 @@
     $(".bar", el).onclick = (e) => { if (e.target.dataset.a) act(e.target.dataset.a); };
   }
 
+  /* code that can't run on the page, such as PyTorch or terminal commands */
+  function listing(el, c) {
+    el.className = "ed";
+    el.innerHTML = `<h2>${esc(c.t)}</h2><p class="where">Run this in ${esc(c.where)}. It can't run on this page.</p><pre class="cm-s-default"><code></code></pre><div class="bar"><button type="button" class="main">Copy</button></div><p class="tip" role="status"></p>`;
+    const box = $("code", el), note = $(".tip", el); box.textContent = c.c;
+    if (window.CodeMirror?.runMode && c.python !== false) CodeMirror.runMode(c.c, "python", box);
+    $("button", el).onclick = () => { const pick = () => { getSelection().selectAllChildren(box); note.textContent = "Your browser blocked copying, so the code is selected. Copy it from there."; };
+      navigator.clipboard ? navigator.clipboard.writeText(c.c).then(() => { note.textContent = "Copied."; }, pick) : pick(); };
+  }
+
   /* ---------- lesson ---------- */
   let spy;
   function lessonPage(l) {
@@ -140,7 +150,7 @@
       <section>${h("more")}<div class="table res"><ul>${[["Video", `${vt} (${vc})`, YT + vid], ...M.links].map(([k, t, u]) => `<li class="row"><span>${esc(k)}</span><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div>
       <div class="video"><button type="button" aria-label="Play video: ${esc(vt)}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"><i></i></button></div></section>
       <footer class="end"><button type="button" class="btn dark" id="done"></button><p>${prev ? `<a href="#${prev.id}">‹ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">Next: ${esc(next.title)} ›</a>` : `<a href="#">All lessons</a>`}</p></footer></article></div>`;
-    l.code.forEach((c, k) => editor($(`[data-ed="${k}"]`), { code: c.c, pre: c.pre, title: c.t, key: `${l.id}-${k}`, slow: c.slow, limit: c.limit }));
+    l.code.forEach((c, k) => c.where ? listing($(`[data-ed="${k}"]`), c) : editor($(`[data-ed="${k}"]`), { code: c.c, pre: c.pre, title: c.t, key: `${l.id}-${k}`, slow: c.slow, limit: c.limit }));
     editor($("#ex"), { code: l.ex.starter, pre: l.ex.pre, setup: l.ex.setup, ex: l.ex, key: `${l.id}-ex` });
     wireProblems($("#probs"), () => { $("#sm").innerHTML = small(P); sel.value = state(l.id); });
     const sel = $("#state"); sel.value = state(l.id); sel.onchange = () => { setState(l.id, sel.value); label(); };
